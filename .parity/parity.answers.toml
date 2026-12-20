@@ -13,9 +13,9 @@ behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
 [[files.".github/workflows/release.yaml".file]]
-why = "edition, which a release workflow runs, imports motto, so motto's first release is made before it can have one."
+why = "motto takes a release workflow once edition, which that workflow runs, has its first release."
 verdict = "project"
-behavior = "motto v0.1.0 is released from a checked commit by hand"
+behavior = "motto is first released through edition v0.1.0"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".78c226183cc9]]
