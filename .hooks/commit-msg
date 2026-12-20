@@ -1,2 +1,4 @@
-#!/bin/sh
+#!/bin/bash
+set -euo pipefail
+# motto checks its own commits with the code they change.
 exec go run . --file "$1"

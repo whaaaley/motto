@@ -43,7 +43,7 @@ verdict = "project"
 behavior = "motto releases a command after one check job"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".34866b1a2fef]]
+[[files.".hooks/commit-msg".8dccb8e1da41]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
