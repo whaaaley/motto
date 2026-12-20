@@ -22,30 +22,20 @@ verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
-[[files.".github/workflows/release.yaml".2db22cc981f6]]
-why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
-verdict = "reference"
-
-[[files.".github/workflows/release.yaml".384cae2d1b9e]]
-why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
-verdict = "reference"
+[[files.".github/workflows/release.yaml".3c459e5b09de]]
+why = "treescan is a library, so its release step needs no tag output for a later job."
+verdict = "project"
+behavior = "motto's release step prints its tag"
 
 [[files.".github/workflows/release.yaml".a0764d56962c]]
-why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
-verdict = "reference"
-
-[[files.".github/workflows/release.yaml".a3761125398b]]
-why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
-verdict = "reference"
+why = "treescan is a library, so its release step needs no tag output for a later job."
+verdict = "project"
+behavior = "motto's release step prints its tag"
 
 [[files.".github/workflows/release.yaml".b597346739e8]]
 why = "The comments describe each project's own jobs and what it ships."
 verdict = "project"
 behavior = "motto releases a command after one check job"
-
-[[files.".github/workflows/release.yaml".c0d1a30ef9a5]]
-why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
-verdict = "reference"
 
 [[files.".github/workflows/release.yaml".cafa8917baf4]]
 why = "The comments describe each project's own jobs and what it ships."
@@ -53,9 +43,10 @@ verdict = "project"
 behavior = "motto releases a command after one check job"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".78c226183cc9]]
-why = "The hook runs the Go checker, so a sibling needs no Deno and no clone of another repository, and each should take it up once motto is released."
-verdict = "reference"
+[[files.".hooks/commit-msg".34866b1a2fef]]
+why = "motto runs its own source, where the others run the release they pin."
+verdict = "project"
+behavior = "motto's commits are checked by the code they change"
 [files."scripts/loc.sh"]
 
 [[files."scripts/loc.sh".1485b863bc84]]
