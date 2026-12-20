@@ -1,10 +1,10 @@
 package rules
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"regexp"
 	"slices"
@@ -44,12 +44,15 @@ func Load() (Rules, error) {
 	if err != nil {
 		return r, err
 	}
-	if err := toml.NewDecoder(bytes.NewReader(data)).DisallowUnknownFields().Decode(&r); err != nil {
-		var unknown *toml.StrictMissingError
-		if errors.As(err, &unknown) {
-			return r, fmt.Errorf("%s has an unknown key: %s", Path, strings.Join(unknown.Errors[0].Key(), "."))
-		}
+	// The decoder matches keys in any case, so their names are checked on their own.
+	var keys map[string]any
+	if err := errors.Join(toml.Unmarshal(data, &keys), toml.Unmarshal(data, &r)); err != nil {
 		return r, fmt.Errorf("%s: %w", Path, err)
+	}
+	for _, key := range slices.Sorted(maps.Keys(keys)) {
+		if !slices.Contains([]string{"version", "types", "scopes"}, key) {
+			return r, fmt.Errorf("%s has an unknown key: %s", Path, key)
+		}
 	}
 	switch {
 	case r.Version != 1:
@@ -63,7 +66,7 @@ func Load() (Rules, error) {
 		}
 	}
 	for _, scope := range r.Scopes {
-		if strings.TrimSpace(scope) == "" || strings.ContainsAny(scope, "()\n") {
+		if strings.TrimSpace(scope) == "" || strings.ContainsAny(scope, "()\r\n") {
 			return r, fmt.Errorf("%s lists the scope %q, which no subject can hold", Path, scope)
 		}
 	}

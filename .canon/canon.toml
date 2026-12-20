@@ -42,8 +42,8 @@ The parser and the rules return what they found, and src/cli alone turns it into
 title = "motto.toml refuses unknown keys"
 paths = ["src/rules/rules.go"]
 claims = [
-  { op = "contains", value = ".DisallowUnknownFields()" },
+  { op = "contains", value = "has an unknown key" },
 ]
 why = """
-A misspelled key would otherwise leave its rule off without a word.
+A misspelled key, or one in capitals, would otherwise go unnoticed.
 """

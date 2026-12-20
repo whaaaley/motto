@@ -14,7 +14,7 @@ func TestParseReadsTheSubject(t *testing.T) {
 			t.Errorf("%q: got %+v, %v; want %+v", message, got, err, want)
 		}
 	}
-	for _, message := range []string{"", "add x", "feat:add x", "feat: ", "feat:  ", "feat(): x", "feat( ): x", "feat (cli): x", "feat !: x", "feat(a)(b): x", ": x", "1x: y", "\nfeat: x"} {
+	for _, message := range []string{"", "add x", "feat:add x", "feat: ", "feat:  ", "feat(): x", "feat( ): x", "feat (cli): x", "feat !: x", "feat(a)(b): x", ": x", "1x: y", "\nfeat: x", "feat: a\rb", "feat(a\rb): x"} {
 		if got, err := Parse(message); err == nil || got != (Commit{}) {
 			t.Errorf("%q: got %+v, %v; want an error", message, got, err)
 		}
@@ -37,6 +37,12 @@ func TestParseFindsABreakingFooter(t *testing.T) {
 		"```\ncode\n```\n\nBREAKING CHANGE: b":              true,
 		"```\n~~~\n```\n\nBREAKING CHANGE: b":               true,
 		"```a``` is code\n\nBREAKING CHANGE: b":             true,
+		"BREAKING CHANGE: \n  b":                            true,
+		"BREAKING-CHANGE:  \n\nb":                           true,
+		"BREAKING CHANGE: \n```\nb\n```":                    true,
+		"BREAKING CHANGE: ":                                 false,
+		"BREAKING-CHANGE:  \n\n":                            false,
+		"BREAKING CHANGE: \nRefs: #1\nmore":                 false,
 		"breaking change: b":                                false,
 		"BREAKING CHANGE:b":                                 false,
 		"it says\nBREAKING CHANGE: in the middle":           false,
@@ -48,6 +54,11 @@ func TestParseFindsABreakingFooter(t *testing.T) {
 	} {
 		if got, err := Parse("fix: a\n\n" + body); err != nil || got.Breaking != want {
 			t.Errorf("%q: breaking %v, %v; want %v", body, got.Breaking, err, want)
+		}
+	}
+	for _, message := range []string{"fix: a\nBREAKING CHANGE: b", "fix: a\nRefs: #1\nBREAKING CHANGE: b"} {
+		if got, err := Parse(message); err != nil || got.Breaking {
+			t.Errorf("%q: breaking %v, %v; want no footer without a blank line", message, got.Breaking, err)
 		}
 	}
 }

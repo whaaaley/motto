@@ -18,7 +18,7 @@ type Commit struct {
 func (c Commit) Is(kind string) bool { return strings.EqualFold(c.Type, kind) }
 
 var (
-	subject = regexp.MustCompile(`^([A-Za-z][A-Za-z0-9-]*)(?:\(([^()]+)\))?(!?): (.*)$`)
+	subject = regexp.MustCompile(`^([A-Za-z][A-Za-z0-9-]*)(?:\(([^()\r]+)\))?(!?): ([^\r]*)$`)
 	footer  = regexp.MustCompile(`^(?:[A-Za-z0-9-]+|BREAKING CHANGE)(?:: | #)`)
 	fence   = regexp.MustCompile("^ {0,3}(`{3,}|~{3,})(.*)$")
 )
@@ -34,9 +34,16 @@ func Parse(message string) (Commit, error) {
 }
 
 // breakingFooter looks for the footer only where one can stand: starting a paragraph or following another footer, outside fenced code.
+// The blank line that must follow the subject is the first line here, so a body that lacks it starts no paragraph.
+// A footer's text may start on a later line, and runs until the next footer.
 func breakingFooter(body string) bool {
-	open, starts, footers := "", true, false
+	open, starts, footers, wanting := "", false, false, false
 	for line := range strings.SplitSeq(body, "\n") {
+		blank := strings.TrimSpace(line) == ""
+		next := open == "" && (starts || footers) && footer.MatchString(line)
+		if wanting && !blank && !next {
+			return true
+		}
 		if m := fence.FindStringSubmatch(line); m != nil {
 			switch {
 			case open == "" && !(m[1][0] == '`' && strings.Contains(m[2], "`")):
@@ -50,15 +57,17 @@ func breakingFooter(body string) bool {
 		if open != "" {
 			continue
 		}
-		if strings.TrimSpace(line) == "" {
+		if blank {
 			starts, footers = true, false
 			continue
 		}
-		footers = footers || starts && footer.MatchString(line)
-		if footers && (strings.HasPrefix(line, "BREAKING CHANGE: ") || strings.HasPrefix(line, "BREAKING-CHANGE: ")) {
-			return true
+		footers, starts = footers || next, false
+		if next {
+			wanting = strings.HasPrefix(line, "BREAKING CHANGE: ") || strings.HasPrefix(line, "BREAKING-CHANGE: ")
+			if _, text, _ := strings.Cut(line, ": "); wanting && strings.TrimSpace(text) != "" {
+				return true
+			}
 		}
-		starts = false
 	}
 	return false
 }

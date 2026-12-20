@@ -114,6 +114,7 @@ c, err := commit.Parse("fix(cli)!: drop a flag")
 
 `Parse` takes a whole message, body and footers included, and returns an error when its first line is not a Conventional Commits subject.
 `Breaking` is true for a `!` before the colon, or for a `BREAKING CHANGE: ` or `BREAKING-CHANGE: ` footer.
+The footer needs some text, and a blank line between the subject and the body.
 A footer starts a paragraph or follows another footer, outside fenced code, so a mention of one in the text or an example counts for nothing.
 `c.Is("feat")` compares the type in either case, as the specification asks.
 

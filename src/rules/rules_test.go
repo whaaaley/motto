@@ -54,14 +54,16 @@ func TestLoadGivesDefaultsWithNoFile(t *testing.T) {
 
 func TestLoadRefuses(t *testing.T) {
 	for text, want := range map[string]string{
-		"":                                "motto.toml has version 0, and motto reads version 1",
-		"version = 2":                     "motto.toml has version 2, and motto reads version 1",
-		"version = 1\nbogus = 1":          "motto.toml has an unknown key: bogus",
-		"version = \"1\"":                 "motto.toml: ",
-		"version = 1\ntypes = []":         "motto.toml lists no types",
-		"version = 1\ntypes = [\"Feat\"]": `motto.toml lists the type "Feat", which must be lowercase letters, digits and hyphens`,
-		"version = 1\nscopes = [\"a)\"]":  `motto.toml lists the scope "a)", which no subject can hold`,
-		"version = 1\nscopes = [\" \"]":   `motto.toml lists the scope " ", which no subject can hold`,
+		"":                                  "motto.toml has version 0, and motto reads version 1",
+		"version = 2":                       "motto.toml has version 2, and motto reads version 1",
+		"version = 1\nbogus = 1":            "motto.toml has an unknown key: bogus",
+		"version = 1\nTypes = [\"a\"]":      "motto.toml has an unknown key: Types",
+		"version = 1\nscopes = [\"a\\rb\"]": `motto.toml lists the scope "a\rb", which no subject can hold`,
+		"version = \"1\"":                   "motto.toml: ",
+		"version = 1\ntypes = []":           "motto.toml lists no types",
+		"version = 1\ntypes = [\"Feat\"]":   `motto.toml lists the type "Feat", which must be lowercase letters, digits and hyphens`,
+		"version = 1\nscopes = [\"a)\"]":    `motto.toml lists the scope "a)", which no subject can hold`,
+		"version = 1\nscopes = [\" \"]":     `motto.toml lists the scope " ", which no subject can hold`,
 	} {
 		config(t, text)
 		if _, err := Load(); err == nil || !strings.HasPrefix(err.Error(), want) {
