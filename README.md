@@ -1,7 +1,7 @@
 <h1 align="center">motto</h1>
 
 <p align="center">
-  <a href="https://github.com/whaaaley/motto/actions/workflows/check.yaml"><img src="https://github.com/whaaaley/motto/actions/workflows/check.yaml/badge.svg" alt="Check"></a>
+  <a href="https://github.com/whaaaley/motto/actions/workflows/release.yaml"><img src="https://github.com/whaaaley/motto/actions/workflows/release.yaml/badge.svg" alt="Release"></a>
   <a href="https://pkg.go.dev/github.com/whaaaley/motto"><img src="https://pkg.go.dev/badge/github.com/whaaaley/motto.svg" alt="Go Reference"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
@@ -148,7 +148,7 @@ results-size.svg              the lines-of-code chart above
 scripts/
   check                       runs the lint, test and rule checks
   loc.sh                      draws results-size.svg
-.github/workflows/            runs the checks
+.github/workflows/            runs the checks, and releases main once they pass
 ```
 
 ## Testing instructions
@@ -158,6 +158,10 @@ Run each check from the repository's root:
 - `scripts/check lint` checks formatting with `gofmt`, runs `go vet ./...` for Linux, macOS and Windows, and fails when `results-size.svg` shows a different line count from the tracked files.
 - `scripts/check test` runs `go test ./...`.
 - `scripts/check decisions` runs [canon](https://github.com/whaaaley/canon) on the rules in `.canon/`.
+
+## Releases
+
+Each push to `main` runs `.github/workflows/release.yaml`, which releases motto with [cadence](https://github.com/whaaaley/cadence), at the version the workflow pins, once the checks pass.
 
 ## Code style
 

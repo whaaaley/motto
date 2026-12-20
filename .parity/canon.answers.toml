@@ -12,10 +12,26 @@ verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
-[[files.".github/workflows/release.yaml".file]]
-why = "motto takes a release workflow once cadence, which that workflow runs, has its first release."
+[[files.".github/workflows/release.yaml".2db22cc981f6]]
+why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
+verdict = "reference"
+
+[[files.".github/workflows/release.yaml".37c6abbee281]]
+why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
+verdict = "reference"
+
+[[files.".github/workflows/release.yaml".a3761125398b]]
+why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
+verdict = "reference"
+
+[[files.".github/workflows/release.yaml".bc8252f462ef]]
+why = "canon builds and uploads binaries after its release, where motto ships only as Go source."
 verdict = "project"
-behavior = "motto is first released through cadence v0.1.0"
+behavior = "motto's release holds no binaries"
+
+[[files.".github/workflows/release.yaml".c0d1a30ef9a5]]
+why = "The workflow runs cadence instead of a script of its own, and lets a release finish, so each sibling should take it up now that cadence is released."
+verdict = "reference"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".78c226183cc9]]

@@ -1,10 +1,10 @@
 [files]
 [files.".github/workflows/release.yaml"]
 
-[[files.".github/workflows/release.yaml".file]]
-why = "motto takes a release workflow once cadence, which that workflow runs, has its first release."
+[[files.".github/workflows/release.yaml".478c15ccbfa0]]
+why = "cadence releases itself from its own source, where motto runs a pinned release of it."
 verdict = "project"
-behavior = "motto is first released through cadence v0.1.0"
+behavior = "motto is released by a published cadence"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".4d5a952bc09b]]
