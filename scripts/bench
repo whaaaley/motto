@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+commitlint=21.3.0 # the version timed, which scripts/loc.sh counts as well
+cd "$(dirname "$0")/.."
+
+# Times motto at its newest tag against commitlint on one message both accept, BENCH_RUNS times each (40 by default), and writes results.json and results.svg.
+# It needs Node and npm, and refuses to start while the one-minute load is above 1.5, unless BENCH_ANY_LOAD=1 is set.
+load=$(uptime | sed 's/.*load averages*: *//; s/[, ].*//')
+if [ "${BENCH_ANY_LOAD:-}" != 1 ] && awk "BEGIN { exit !($load > 1.5) }"; then
+  echo "the load is $load, too busy to time anything: try again when it is at most 1.5" >&2
+  exit 1
+fi
+work=$(mktemp -d)
+trap 'git worktree remove --force "$work/src" 2>/dev/null; rm -rf "$work"' EXIT
+tag=$(git describe --tags --abbrev=0)
+git worktree add -q --detach "$work/src" "$tag"
+(cd "$work/src" && go build -o "$work/motto" .)
+go build -o "$work/bench" ./bench
+(cd "$work" && npm install --ignore-scripts --no-audit --no-fund --silent "@commitlint/cli@$commitlint" "@commitlint/config-conventional@$commitlint")
+echo 'export default { extends: ["@commitlint/config-conventional"] }' >"$work/commitlint.config.mjs"
+echo "feat: add a flag" >"$work/message"
+"$work/bench" "${BENCH_RUNS:-40}" "$work/message" "$work/motto" "$tag" "$work/node_modules/@commitlint/cli/cli.js" "v$commitlint"

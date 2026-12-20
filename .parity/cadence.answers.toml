@@ -11,3 +11,9 @@ behavior = "motto is released by a published cadence"
 why = "motto runs its own source, where cadence runs the version it depends on."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
+[files."scripts/loc.sh"]
+
+[[files."scripts/loc.sh".1485b863bc84]]
+why = "Line 3 names each repo's own code and the tools it is compared with."
+verdict = "project"
+behavior = "motto's chart compares motto with commitlint"

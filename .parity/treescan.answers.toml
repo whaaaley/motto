@@ -56,3 +56,9 @@ behavior = "motto releases a command after one check job"
 [[files.".hooks/commit-msg".78c226183cc9]]
 why = "The hook runs the Go checker, so a sibling needs no Deno and no clone of another repository, and each should take it up once motto is released."
 verdict = "reference"
+[files."scripts/loc.sh"]
+
+[[files."scripts/loc.sh".1485b863bc84]]
+why = "Line 3 names each repo's own code and the tools it is compared with."
+verdict = "project"
+behavior = "motto's chart compares motto with commitlint"

@@ -26,3 +26,9 @@ verdict = "reference"
 [[files.".parity/_shared.toml".91f38f4e6f6f]]
 why = "No sibling keeps scripts/ci once cadence is released, so the entry goes from each with the script."
 verdict = "reference"
+[files."scripts/loc.sh"]
+
+[[files."scripts/loc.sh".1485b863bc84]]
+why = "Line 3 names each repo's own code and the tools it is compared with."
+verdict = "project"
+behavior = "motto's chart compares motto with commitlint"

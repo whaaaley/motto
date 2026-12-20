@@ -126,16 +126,33 @@ Fenced code holds none, so a mention of one in the text or an example counts for
 
 ### Size
 
-<img src="results-size.svg" width="100%" alt="Lines of code of motto">
+<img src="results-size.svg" width="100%" alt="Lines of code of motto and commitlint">
 
-The chart counts motto's own Go code, tests included, without blanks, comments or generated code.
+The chart counts motto's Go code and commitlint's TypeScript, all its packages together, with tests but without blanks, comments or generated code.
 `scripts/loc.sh` draws it again from the tracked files.
+
+## Compared with commitlint
+
+[commitlint](https://commitlint.js.org/) checks the same kind of commit message.
+The table compares motto's defaults with `@commitlint/config-conventional`:
+
+| | motto | commitlint |
+|---|---|---|
+| Needs | one binary | Node and its packages |
+| Longest subject line | 72 characters | 100 characters |
+| A body or footers | refused | accepted |
+| `Co-Authored-By:` and `Generated with` | refused | accepted |
+| A capital or a full stop in `feat: Add a flag.` | accepted | refused |
+| Settings | types and scopes | a rule for each part of the message, shared configs and plugins |
+
+Choose commitlint when commits carry a body, or when a team wants rules of its own.
 
 ## Project structure
 
 ```
 main.go                       entry point
 commit/                       the Conventional Commits parser, which other programs can import
+bench/                        the program scripts/bench times both tools with
 src/
   cli/                        the command, its usage page and its exit codes
   rules/                      motto.toml, what git adds to a message, and the rules a subject keeps
@@ -147,6 +164,7 @@ AGENTS.md, CLAUDE.md          links to this README, for coding agents
 results-size.svg              the lines-of-code chart above
 scripts/
   check                       runs the lint, test and rule checks
+  bench                       times motto against commitlint
   loc.sh                      draws results-size.svg
 .github/workflows/            runs the checks, and releases main once they pass
 ```
