@@ -1,0 +1,49 @@
+version = 4
+gitignore = true
+ignore = [".git/**", ".saga/**", "PLAN.md", "TODO.md"]
+uses = []
+
+[keys]
+
+[[rule]]
+title = "The parser depends on the standard library alone"
+paths = ["commit/commit.go"]
+claims = [
+  { op = "not contains", value = "github.com/" },
+  { op = "not contains", value = "\"os\"" },
+]
+why = """
+Other programs import commit, so it brings them no dependency and reads nothing but the message it is given.
+"""
+
+[[rule]]
+title = "Only commit reads the form of a subject"
+paths = ["src/**/*.go", "!src/**/*_test.go"]
+claims = [
+  { op = "not contains", value = "BREAKING" },
+]
+why = """
+motto checks commits and edition numbers releases from them, so both read a commit through one parser and never disagree on what it says.
+"""
+
+[[rule]]
+title = "Only src/cli prints and picks exit codes"
+paths = ["commit/commit.go", "src/rules/rules.go"]
+claims = [
+  { op = "not contains", value = "os.Stderr" },
+  { op = "not contains", value = "os.Exit" },
+  { op = "not contains", value = "fmt.Print" },
+]
+why = """
+The parser and the rules return what they found, and src/cli alone turns it into a reason line, a next: line and an exit code, so every refusal reads the same.
+"""
+
+[[rule]]
+title = "motto.toml refuses unknown keys"
+paths = ["src/rules/rules.go"]
+claims = [
+  { op = "contains", value = ".DisallowUnknownFields()" },
+]
+why = """
+A misspelled key would otherwise leave its rule off without a word.
+"""

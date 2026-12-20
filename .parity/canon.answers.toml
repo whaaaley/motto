@@ -1,0 +1,34 @@
+[files]
+[files.".github/workflows/check.yaml"]
+
+[[files.".github/workflows/check.yaml".8d10c93cf956]]
+why = "canon and parity run checks of their own, on more platforms or with Node."
+verdict = "project"
+behavior = "motto's CI runs motto's own checks, on one platform"
+
+[[files.".github/workflows/check.yaml".bb96fac52b78]]
+why = "canon and parity run checks of their own, on more platforms or with Node."
+verdict = "project"
+behavior = "motto's CI runs motto's own checks, on one platform"
+[files.".github/workflows/release.yaml"]
+
+[[files.".github/workflows/release.yaml".file]]
+why = "edition, which a release workflow runs, imports motto, so motto's first release is made before it can have one."
+verdict = "project"
+behavior = "motto v0.1.0 is released from a checked commit by hand"
+[files.".hooks/commit-msg"]
+
+[[files.".hooks/commit-msg".78c226183cc9]]
+why = "The hook runs the Go checker, so a sibling needs no Deno and no clone of another repository, and each should take it up once motto is released."
+verdict = "reference"
+[files.".parity/_shared.toml"]
+
+[[files.".parity/_shared.toml".91f38f4e6f6f]]
+why = "No sibling keeps scripts/ci once edition is released, so the entry goes from each with the script."
+verdict = "reference"
+[files."scripts/loc.sh"]
+
+[[files."scripts/loc.sh".86390b9d2877]]
+why = "Line 3 names each repo's own code and the tools it is compared with."
+verdict = "project"
+behavior = "motto's chart counts motto's Go code alone"

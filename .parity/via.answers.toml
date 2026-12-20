@@ -1,0 +1,17 @@
+[files]
+[files.".github/workflows/release.yaml"]
+
+[[files.".github/workflows/release.yaml".file]]
+why = "edition, which a release workflow runs, imports motto, so motto's first release is made before it can have one."
+verdict = "project"
+behavior = "motto v0.1.0 is released from a checked commit by hand"
+[files.".hooks/commit-msg"]
+
+[[files.".hooks/commit-msg".78c226183cc9]]
+why = "The hook runs the Go checker, so a sibling needs no Deno and no clone of another repository, and each should take it up once motto is released."
+verdict = "reference"
+[files.".parity/_shared.toml"]
+
+[[files.".parity/_shared.toml".91f38f4e6f6f]]
+why = "No sibling keeps scripts/ci once edition is released, so the entry goes from each with the script."
+verdict = "reference"
