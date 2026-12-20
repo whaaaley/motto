@@ -195,7 +195,7 @@ These were left out on purpose:
 
 ## Common issues
 
-**`the type "Feat" is not listed`.** Types are written in lowercase, so that one type never has two spellings in a history.
+**`the type "Feat" is not listed`.** Types are written in lowercase, so one type never has two spellings.
 
 **`motto: the message has more than a subject line`.** Keep the first line, and mark a breaking change with `!`, such as `feat!: drop the old flag`.
 
