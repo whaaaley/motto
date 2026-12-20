@@ -13,9 +13,9 @@ behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
 [[files.".github/workflows/release.yaml".file]]
-why = "motto takes a release workflow once edition, which that workflow runs, has its first release."
+why = "motto takes a release workflow once cadence, which that workflow runs, has its first release."
 verdict = "project"
-behavior = "motto is first released through edition v0.1.0"
+behavior = "motto is first released through cadence v0.1.0"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".78c226183cc9]]
@@ -24,7 +24,7 @@ verdict = "reference"
 [files.".parity/_shared.toml"]
 
 [[files.".parity/_shared.toml".91f38f4e6f6f]]
-why = "No sibling keeps scripts/ci once edition is released, so the entry goes from each with the script."
+why = "No sibling keeps scripts/ci once cadence is released, so the entry goes from each with the script."
 verdict = "reference"
 [files."scripts/loc.sh"]
 

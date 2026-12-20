@@ -23,7 +23,7 @@ motto "added a flag"
 A history where every commit is one typed line can be read at a glance, and a program can number releases from it.
 That holds only while every commit keeps to it, so motto refuses the ones that do not at the moment they are written, and says what to write instead.
 
-Motto and [edition](https://github.com/whaaaley/edition), which numbers releases, read commits with the same parser, so the two never disagree on what a commit says.
+Motto and [cadence](https://github.com/whaaaley/cadence), which numbers releases, read commits with the same parser, so the two never disagree on what a commit says.
 
 ## Install
 

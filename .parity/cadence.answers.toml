@@ -2,12 +2,12 @@
 [files.".github/workflows/release.yaml"]
 
 [[files.".github/workflows/release.yaml".file]]
-why = "motto takes a release workflow once edition, which that workflow runs, has its first release."
+why = "motto takes a release workflow once cadence, which that workflow runs, has its first release."
 verdict = "project"
-behavior = "motto is first released through edition v0.1.0"
+behavior = "motto is first released through cadence v0.1.0"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".940c592daf6e]]
-why = "motto runs its own source, where edition runs the version it depends on."
+why = "motto runs its own source, where cadence runs the version it depends on."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
