@@ -17,14 +17,14 @@ func config(t *testing.T, text string) {
 }
 
 func TestCheck(t *testing.T) {
-	config(t, "version = 1\ntypes = [\"feat\", \"fix\"]\nscopes = [\"cli\"]\nmax_length = 20\n")
+	config(t, "version = 1\ntypes = [\"feat\", \"fix\"]\nscopes = [\"cli\"]\n")
 	r, err := Load()
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range []struct{ message, reason, next string }{
 		{"feat: add x", "", ""},
-		{"fix(cli)!: ünïcödé o", "", ""},
+		{"fix(cli)!: " + strings.Repeat("ü", 61), "", ""},
 		{"", "the message is empty", "write <type>[(<scope>)][!]: <description>"},
 		{"feat: add x\n\nwhy", "the message has more than a subject line", "keep the first line, and mark a breaking change with ! before the colon"},
 		{"add x", `"add x" is not <type>[(<scope>)][!]: <description>`, "write it like feat: add a check, or fix(cli)!: drop a flag"},
@@ -32,7 +32,7 @@ func TestCheck(t *testing.T) {
 		{"docs: add x", `the type "docs" is not listed`, "use one of feat, fix"},
 		{"feat(api): add x", `the scope "api" is not listed`, "use one of cli, or no scope"},
 		{"feat:  add x", "the description has a space too many before it", "put one space after the colon"},
-		{"feat: add x and y and z", "the subject is 23 characters, and at most 20 fit", "shorten it by 3"},
+		{"feat: " + strings.Repeat("ü", 69), "the subject is 75 characters, and at most 72 fit", "shorten it by 3"},
 	} {
 		var got Failure
 		if failure := new(Failure); errors.As(r.Check(c.message), &failure) {
@@ -47,7 +47,7 @@ func TestCheck(t *testing.T) {
 func TestLoadGivesDefaultsWithNoFile(t *testing.T) {
 	t.Chdir(t.TempDir())
 	r, err := Load()
-	if err != nil || r.Check("perf(anything): "+strings.Repeat("a", 56)) != nil || r.Check("perf(anything): "+strings.Repeat("a", 57)) == nil || r.Check("wip: x") == nil {
+	if err != nil || r.Check("perf(anything): x") != nil || r.Check("wip: x") == nil {
 		t.Fatalf("defaults: %+v, %v", r, err)
 	}
 }
@@ -58,7 +58,6 @@ func TestLoadRefuses(t *testing.T) {
 		"version = 2":                     "motto.toml has version 2, and motto reads version 1",
 		"version = 1\nbogus = 1":          "motto.toml has an unknown key: bogus",
 		"version = \"1\"":                 "motto.toml: ",
-		"version = 1\nmax_length = 0":     "motto.toml has max_length 0, which must be at least 1",
 		"version = 1\ntypes = []":         "motto.toml lists no types",
 		"version = 1\ntypes = [\"Feat\"]": `motto.toml lists the type "Feat", which must be lowercase letters, digits and hyphens`,
 		"version = 1\nscopes = [\"a)\"]":  `motto.toml lists the scope "a)", which no subject can hold`,

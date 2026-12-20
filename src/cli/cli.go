@@ -38,7 +38,7 @@ EXIT STATUS
 
 FILES
     ./motto.toml
-        Optional: version = 1, types, scopes and max_length.
+        Optional: version = 1, types and scopes.
 `
 
 func Run(args []string, stdout, stderr io.Writer) int {

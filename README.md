@@ -75,7 +75,7 @@ EXIT STATUS
 
 FILES
     ./motto.toml
-        Optional: version = 1, types, scopes and max_length.
+        Optional: version = 1, types and scopes.
 ```
 
 ## What it does
@@ -88,7 +88,7 @@ Every other message must be a single line:
 - The type is one of those listed, in lowercase.
 - The scope is optional, and one of those listed when `motto.toml` lists any.
 - One space follows the colon, then the description.
-- The whole line is at most 72 characters, or as many as `max_length` says.
+- The whole line is at most 72 characters.
 - A breaking change is marked with `!` before the colon, since there is no body to hold a footer.
 
 ### motto.toml
@@ -100,7 +100,6 @@ The file is optional, and so is every key but `version`:
 version = 1
 types = ["feat", "fix", "docs"]
 scopes = ["cli", "parser"]
-max_length = 72
 ```
 
 Without `types`, the types are `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`.
