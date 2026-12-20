@@ -1,0 +1,13 @@
+[files]
+[files.".github/workflows/release.yaml"]
+
+[[files.".github/workflows/release.yaml".file]]
+why = "edition, which a release workflow runs, imports motto, so motto's first release is made before it can have one."
+verdict = "project"
+behavior = "motto v0.1.0 is released from a checked commit by hand"
+[files.".hooks/commit-msg"]
+
+[[files.".hooks/commit-msg".940c592daf6e]]
+why = "motto runs its own source, where edition runs the version it depends on."
+verdict = "project"
+behavior = "motto's commits are checked by the code they change"
