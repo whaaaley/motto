@@ -34,9 +34,12 @@ func Parse(message string) (Commit, error) {
 }
 
 // breakingFooter looks for the footer only where one can stand: starting a paragraph or following another footer, outside fenced code.
-// The blank line that must follow the subject is the first line here, so a body that lacks it starts no paragraph.
+// Without the blank line that must follow the subject, nothing after it counts.
 // A footer's text may start on a later line, and runs until the next footer.
 func breakingFooter(body string) bool {
+	if first, _, _ := strings.Cut(body, "\n"); strings.TrimSpace(first) != "" {
+		return false
+	}
 	open, starts, footers, wanting := "", false, false, false
 	for line := range strings.SplitSeq(body, "\n") {
 		blank := strings.TrimSpace(line) == ""
@@ -47,7 +50,7 @@ func breakingFooter(body string) bool {
 		if m := fence.FindStringSubmatch(line); m != nil {
 			switch {
 			case open == "" && !(m[1][0] == '`' && strings.Contains(m[2], "`")):
-				open, starts, footers = m[1], false, false
+				open, starts = m[1], false
 				continue
 			case open != "" && strings.HasPrefix(m[1], open) && strings.TrimSpace(m[2]) == "":
 				open = ""

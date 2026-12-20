@@ -40,6 +40,8 @@ func TestParseFindsABreakingFooter(t *testing.T) {
 		"BREAKING CHANGE: \n  b":                            true,
 		"BREAKING-CHANGE:  \n\nb":                           true,
 		"BREAKING CHANGE: \n```\nb\n```":                    true,
+		"Refs: #1\n```\n\ncode\n```\nBREAKING CHANGE: b":    true,
+		"```\ncode\n```\nBREAKING CHANGE: b":                false,
 		"BREAKING CHANGE: ":                                 false,
 		"BREAKING-CHANGE:  \n\n":                            false,
 		"BREAKING CHANGE: \nRefs: #1\nmore":                 false,
@@ -56,7 +58,7 @@ func TestParseFindsABreakingFooter(t *testing.T) {
 			t.Errorf("%q: breaking %v, %v; want %v", body, got.Breaking, err, want)
 		}
 	}
-	for _, message := range []string{"fix: a\nBREAKING CHANGE: b", "fix: a\nRefs: #1\nBREAKING CHANGE: b"} {
+	for _, message := range []string{"fix: a\nBREAKING CHANGE: b", "fix: a\nRefs: #1\nBREAKING CHANGE: b", "fix: a\nbody\n\nBREAKING CHANGE: b"} {
 		if got, err := Parse(message); err != nil || got.Breaking {
 			t.Errorf("%q: breaking %v, %v; want no footer without a blank line", message, got.Breaking, err)
 		}
