@@ -12,6 +12,8 @@ Choose the type by what the change does for a user: `feat` for something new or 
 Put `!` before the colon when the change breaks something a user relies on, such as `feat!: drop the old flag`
 There is no body to hold a `BREAKING CHANGE` footer
 
+Never credit a co-author, a tool or its session in the message, since the commit's author is the only one it names
+
 Let the commit-msg hook check the message rather than running motto before each commit
 Follow the `next:` line when it refuses one, and never pass `--no-verify`
 

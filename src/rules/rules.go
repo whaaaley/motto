@@ -94,6 +94,16 @@ func FromGit(message string) bool {
 	})
 }
 
+var credit = regexp.MustCompile(`(?im)co-authored-by:|🤖 *generated|^[^[:alnum:]]*generated (?:with|by)\b|^[a-z]+-session:`)
+
+// Credit refuses a message that names a co-author, the tool that wrote it or its session, even in a message git wrote.
+func Credit(message string) error {
+	if found := credit.FindString(message); found != "" {
+		return &Failure{fmt.Sprintf("the message holds a credit, %q", strings.TrimSpace(found)), "take the credit out, since the commit's author is the only one named"}
+	}
+	return nil
+}
+
 func (r Rules) Check(message string) error {
 	subject, _, more := strings.Cut(message, "\n")
 	c, err := commit.Parse(subject)

@@ -23,6 +23,8 @@ DESCRIPTION
     file, and checks that the rest is one line of the form
     <type>[(<scope>)][!]: <description>, as motto.toml allows.
     A subject git writes itself, such as a merge, passes unchecked.
+    Any message that credits a co-author, a tool or its session is
+    refused, even one that git wrote.
 
 OPTIONS
     --file <path>
@@ -63,6 +65,10 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return stop(2, "usage: motto <message> | motto --file <path> | motto help", "run motto help for the full usage")
 	}
 	message = rules.Clean(message)
+	var failure *rules.Failure
+	if errors.As(rules.Credit(message), &failure) {
+		return stop(1, failure.Reason, failure.Next)
+	}
 	if rules.FromGit(message) {
 		return 0
 	}
@@ -70,7 +76,6 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return stop(2, err.Error(), "fix "+rules.Path+", then run motto again")
 	}
-	var failure *rules.Failure
 	if errors.As(r.Check(message), &failure) {
 		return stop(1, failure.Reason, failure.Next)
 	}

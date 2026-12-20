@@ -23,6 +23,7 @@ func TestRun(t *testing.T) {
 		{[]string{"feat: a"}, 0, "", ""},
 		{[]string{"--file", "good"}, 0, "", ""},
 		{[]string{"Merge branch 'a'"}, 0, "", ""},
+		{[]string{"Merge branch 'a'\n\nCo-Authored-By: A <a@example.com>"}, 1, "", "motto: the message holds a credit, \"Co-Authored-By:\"\nnext: take the credit out, since the commit's author is the only one named\n"},
 		{[]string{"help"}, 0, page, ""},
 		{[]string{"--help"}, 0, page, ""},
 		{[]string{"--file", "bad"}, 1, "", "motto: \"nope\" is not <type>[(<scope>)][!]: <description>\nnext: write it like feat: add a check, or fix(cli)!: drop a flag\n"},
