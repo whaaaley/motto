@@ -33,9 +33,9 @@ func Parse(message string) (Commit, error) {
 	return Commit{Type: m[1], Scope: m[2], Description: m[4], Breaking: m[3] == "!" || breakingFooter(body)}, nil
 }
 
-// breakingFooter looks for the footer only where one can stand: starting a paragraph or following another footer, outside fenced code.
+// breakingFooter looks for the footer only where one can stand: starting a paragraph or anywhere after another footer, outside fenced code.
 // Without the blank line that must follow the subject, nothing after it counts.
-// A footer's text may start on a later line, and runs until the next footer.
+// A footer's text may start on a later line, and runs across blank lines until the next footer.
 func breakingFooter(body string) bool {
 	if first, _, _ := strings.Cut(body, "\n"); strings.TrimSpace(first) != "" {
 		return false
@@ -61,7 +61,7 @@ func breakingFooter(body string) bool {
 			continue
 		}
 		if blank {
-			starts, footers = true, false
+			starts = true
 			continue
 		}
 		footers, starts = footers || next, false

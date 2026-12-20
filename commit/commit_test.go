@@ -48,7 +48,7 @@ func TestParseFindsABreakingFooter(t *testing.T) {
 		"breaking change: b":                                false,
 		"BREAKING CHANGE:b":                                 false,
 		"it says\nBREAKING CHANGE: in the middle":           false,
-		"Refs: #1\n\nit says\nBREAKING CHANGE: b":           false,
+		"Refs: #1\n\nit says\nBREAKING CHANGE: b":           true,
 		"```\n\nBREAKING CHANGE: an example\n```":           false,
 		"````\n```\n\nBREAKING CHANGE: an example\n````":    false,
 		"~~~ text\n\nBREAKING CHANGE: an example":           false,
