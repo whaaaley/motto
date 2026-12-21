@@ -5,6 +5,39 @@
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
+[files."docs/benchmarks.md"]
+
+[[files."docs/benchmarks.md".file]]
+why = "Only a project whose reference, benchmarks or techniques outgrow its README keeps this page in docs/."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+[files."docs/performance.md"]
+
+[[files."docs/performance.md".file]]
+why = "Only a project whose reference, benchmarks or techniques outgrow its README keeps this page in docs/."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+[files."docs/reference.md"]
+
+[[files."docs/reference.md".748a35140936]]
+why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+
+[[files."docs/reference.md".90b90a423631]]
+why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+
+[[files."docs/reference.md".94be187a2053]]
+why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+
+[[files."docs/reference.md".e46a3ee47283]]
+why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
+verdict = "project"
+behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
 [[files."scripts/bench".file]]

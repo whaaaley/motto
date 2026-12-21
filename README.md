@@ -117,11 +117,7 @@ c, err := commit.Parse("fix(cli)!: drop a flag")
 ```
 
 `Parse` takes a whole message, body and footers included, and returns an error when its first line is not a Conventional Commits subject.
-`Breaking` is true for a `!` before the colon, or for a `BREAKING CHANGE: ` or `BREAKING-CHANGE: ` footer.
-Such a footer counts only when text follows it and a blank line separates the subject from the body.
-A footer starts a paragraph, or comes anywhere after another footer.
-A footer's text runs on, across blank lines, until the next footer.
-Fenced code holds no footers, so one shown in an example counts for nothing.
+`Breaking` is true for a `!` before the colon, or for a `BREAKING CHANGE: ` footer; [docs/reference.md](docs/reference.md#the-parser) sets out when a footer counts.
 `c.Is("feat")` compares the type in either case, as the specification asks.
 
 ## Performance
@@ -158,6 +154,8 @@ bench/                        the program scripts/bench times both tools with
 src/
   cli/                        the command, its usage page and its exit codes
   rules/                      motto.toml, what git adds to a message, and the rules a subject keeps
+docs/
+  reference.md                the parser's full footer rules
 SKILL.md                      rules for coding agents that write commits
 AGENTS.md, CLAUDE.md          links to this README, for coding agents
 .canon/                       motto's rules, checked by canon

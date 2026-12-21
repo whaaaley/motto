@@ -47,6 +47,18 @@ behavior = "motto releases a command after one check job"
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
+[files."docs/benchmarks.md"]
+
+[[files."docs/benchmarks.md".file]]
+why = "Only a project whose reference, benchmarks or techniques outgrow its README keeps this page in docs/."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+[files."docs/reference.md"]
+
+[[files."docs/reference.md".file]]
+why = "Only a project whose reference, benchmarks or techniques outgrow its README keeps this page in docs/."
+verdict = "project"
+behavior = "what each project's long-form docs say"
 [files."scripts/loc.sh"]
 
 [[files."scripts/loc.sh".1485b863bc84]]
