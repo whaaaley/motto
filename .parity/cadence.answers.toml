@@ -11,6 +11,12 @@ behavior = "motto is released by a published cadence"
 why = "motto runs its own source, where cadence runs the version it depends on."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
+[files."scripts/check"]
+
+[[files."scripts/check".dfdad1403b6b]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
 [files."scripts/loc.sh"]
 
 [[files."scripts/loc.sh".1485b863bc84]]

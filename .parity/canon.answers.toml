@@ -22,6 +22,42 @@ behavior = "motto's release carries no files"
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
+[files."scripts/check"]
+
+[[files."scripts/check".0df23a85058e]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
+
+[[files."scripts/check".4b97ac909d9a]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
+
+[[files."scripts/check".5be0e21c7f70]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
+
+[[files."scripts/check".74fa8f6b9d54]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
+
+[[files."scripts/check".96d32c03afc6]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
+
+[[files."scripts/check".b7b13cef3a3f]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
+
+[[files."scripts/check".bebbadf0b699]]
+why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
+verdict = "project"
+behavior = "scripts/check runs motto's own lint, test and rule checks"
 [files."scripts/loc.sh"]
 
 [[files."scripts/loc.sh".27a1ae29630f]]
