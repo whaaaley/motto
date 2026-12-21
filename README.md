@@ -166,7 +166,8 @@ scripts/
   check                       runs the lint, test and rule checks
   bench                       times motto against commitlint
   loc.sh                      draws results-size.svg
-.github/workflows/            runs the checks, and releases main once they pass
+.github/
+  workflows/                  runs the checks, and releases main once they pass
 ```
 
 ## Testing instructions
