@@ -7,7 +7,7 @@ verdict = "project"
 behavior = "which checks each project's CI runs"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".3cc6d3820c43]]
+[[files.".hooks/commit-msg".b24e738c5528]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
@@ -46,12 +46,12 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
-[[files."scripts/bench".2ebdc031325e]]
+[[files."scripts/bench".6c7e4b6ea36b]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"
 
-[[files."scripts/bench".6c7e4b6ea36b]]
+[[files."scripts/bench".772569b14ebd]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"
@@ -62,6 +62,11 @@ verdict = "project"
 behavior = "which programs scripts/bench builds and times"
 
 [[files."scripts/bench".b4ec0c0151c9]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
+
+[[files."scripts/bench".e5adb3506c8f]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"

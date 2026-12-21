@@ -18,7 +18,7 @@ verdict = "project"
 behavior = "which local files git leaves out, and which scripts the project runs"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".3cc6d3820c43]]
+[[files.".hooks/commit-msg".b24e738c5528]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
@@ -68,7 +68,7 @@ why = "Each bench times its own tool: motto against commitlint, and parity check
 verdict = "project"
 behavior = "what the benchmark measures"
 
-[[files."scripts/bench".13f4cb4989ca]]
+[[files."scripts/bench".49b5c49fc942]]
 why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
 verdict = "project"
 behavior = "what the benchmark measures"
@@ -82,6 +82,12 @@ behavior = "what the benchmark measures"
 why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
 verdict = "project"
 behavior = "what the benchmark measures"
+[files."scripts/bench-compare"]
+
+[[files."scripts/bench-compare".file]]
+why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
 [files."scripts/check"]
 
 [[files."scripts/check".10e2d2ba58d3]]
@@ -108,6 +114,12 @@ behavior = "scripts/check runs motto's own lint, test and rule checks"
 why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
 verdict = "project"
 behavior = "scripts/check runs motto's own lint, test and rule checks"
+[files."scripts/compared"]
+
+[[files."scripts/compared".file]]
+why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
 [files."scripts/hooks/post-commit"]
 
 [[files."scripts/hooks/post-commit".file]]
@@ -122,7 +134,17 @@ verdict = "project"
 behavior = "which local files git leaves out, and which scripts the project runs"
 [files."scripts/loc.sh"]
 
-[[files."scripts/loc.sh".1485b863bc84]]
+[[files."scripts/loc.sh".24fd9328f75e]]
+why = "Line 3 names each repo's own code and the tools it is compared with."
+verdict = "project"
+behavior = "motto's chart compares motto with commitlint"
+
+[[files."scripts/loc.sh".455dca3e420a]]
+why = "Line 3 names each repo's own code and the tools it is compared with."
+verdict = "project"
+behavior = "motto's chart compares motto with commitlint"
+
+[[files."scripts/loc.sh".a1782127b83a]]
 why = "Line 3 names each repo's own code and the tools it is compared with."
 verdict = "project"
 behavior = "motto's chart compares motto with commitlint"
