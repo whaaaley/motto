@@ -27,7 +27,8 @@ Motto and [cadence](https://github.com/whaaaley/cadence), which numbers releases
 
 ## Install
 
-With the Go version listed in [go.mod](go.mod), or later:
+Motto checks the commits of a repository in any language, and only motto itself needs Go.
+To install it, use the Go version listed in [go.mod](go.mod), or later:
 
 ```sh
 go install github.com/whaaaley/motto@latest
