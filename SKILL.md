@@ -4,7 +4,8 @@ description: "Checks that a commit message is one Conventional Commits line, as 
 ---
 
 Write each commit as one line, `<type>[(<scope>)][!]: <description>`, in at most 72 characters with no body
-Read `motto.toml` at the repository's root first when there is one, since it may list other types or limit the scopes
+Read `motto.toml` first when there is one, since it may list other types or limit the scopes
+Motto reads it from the folder it runs in, which for the commit-msg hook is the repository's root
 
 Choose the type by what the change does for a user: `feat` for something new or newly deprecated, `fix` for something that was wrong, and another type for the rest
 [cadence](https://github.com/whaaaley/cadence) numbers the next release from these types, so a wrong one gives a wrong version
