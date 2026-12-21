@@ -5,20 +5,9 @@
 why = "Each project's CI runs its own checks and builds; via, canon and treescan test on Linux, macOS and Windows in a job of their own."
 verdict = "project"
 behavior = "which checks each project's CI runs"
-
-[[files.".github/workflows/check.yaml".8c1b6d262822]]
-why = "motto and cadence keep each other's pins at v0.1.3, since moving a pin between them releases both again, while every other project runs the newest v0.1.4."
-verdict = "project"
-behavior = "motto keeps the v0.1.3 pin until the next change of its own"
-[files.".github/workflows/release.yaml"]
-
-[[files.".github/workflows/release.yaml".fef5ce4d6c9a]]
-why = "motto and cadence keep each other's pins at v0.1.3, since moving a pin between them releases both again, while every other project runs the newest v0.1.4."
-verdict = "project"
-behavior = "motto keeps the v0.1.3 pin until the next change of its own"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".e50113c00032]]
+[[files.".hooks/commit-msg".b2819341fdc0]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
