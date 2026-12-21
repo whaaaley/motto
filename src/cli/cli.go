@@ -16,6 +16,7 @@ const page = `NAME
 SYNOPSIS
     motto <message>
     motto --file <path>
+    motto --version
     motto help
 
 DESCRIPTION
@@ -29,6 +30,10 @@ DESCRIPTION
 OPTIONS
     --file <path>
         Read the message from <path>, as a commit-msg hook does.
+
+    --version, -v
+        Print the version motto was built at, such as v0.1.4, or
+        (devel) for a build outside a release.
 
     help, --help
         Print this page.
@@ -53,6 +58,9 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	case len(args) == 1 && (args[0] == "help" || args[0] == "--help"):
 		fmt.Fprint(stdout, page)
 		return 0
+	case len(args) == 1 && (args[0] == "--version" || args[0] == "-v"):
+		fmt.Fprintln(stdout, "motto", version())
+		return 0
 	case len(args) == 2 && args[0] == "--file":
 		data, err := os.ReadFile(args[1])
 		if err != nil {
@@ -62,7 +70,7 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	case len(args) == 1 && !strings.HasPrefix(args[0], "-"):
 		message = args[0]
 	default:
-		return stop(2, "usage: motto <message> | motto --file <path> | motto help", "run motto help for the full usage")
+		return stop(2, "usage: motto <message> | motto --file <path> | motto --version | motto help", "run motto help for the full usage")
 	}
 	message = rules.Clean(message)
 	var failure *rules.Failure

@@ -14,7 +14,7 @@ func TestRun(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	usage := "motto: usage: motto <message> | motto --file <path> | motto help\nnext: run motto help for the full usage\n"
+	usage := "motto: usage: motto <message> | motto --file <path> | motto --version | motto help\nnext: run motto help for the full usage\n"
 	for _, c := range []struct {
 		args           []string
 		code           int
@@ -30,7 +30,9 @@ func TestRun(t *testing.T) {
 		{[]string{"--file", "missing"}, 2, "", "motto: open missing: "},
 		{nil, 2, "", usage},
 		{[]string{"--file"}, 2, "", usage},
-		{[]string{"-v"}, 2, "", usage},
+		{[]string{"-x"}, 2, "", usage},
+		{[]string{"--version"}, 0, "motto (devel)\n", ""},
+		{[]string{"-v"}, 0, "motto (devel)\n", ""},
 		{[]string{"feat: a", "b"}, 2, "", usage},
 	} {
 		var stdout, stderr bytes.Buffer

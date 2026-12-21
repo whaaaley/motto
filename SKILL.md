@@ -22,3 +22,6 @@ Read exit 1 as a message to rewrite and exit 2 as a bad argument, message file o
 
 Import `github.com/whaaaley/motto/commit` to read commits from Go, and give `commit.Parse` the whole message rather than its first line
 A breaking change can sit in a footer, which the first line does not show
+
+Run `motto --version` to see which release is installed, and `go install github.com/whaaaley/motto@latest` when it is behind the newest tag
+A build outside a release prints `(devel)` or a pseudo-version, never a release tag

@@ -53,6 +53,7 @@ NAME
 SYNOPSIS
     motto <message>
     motto --file <path>
+    motto --version
     motto help
 
 DESCRIPTION
@@ -60,10 +61,16 @@ DESCRIPTION
     file, and checks that the rest is one line of the form
     <type>[(<scope>)][!]: <description>, as motto.toml allows.
     A subject git writes itself, such as a merge, passes unchecked.
+    Any message that credits a co-author, a tool or its session is
+    refused, even one that git wrote.
 
 OPTIONS
     --file <path>
         Read the message from <path>, as a commit-msg hook does.
+
+    --version, -v
+        Print the version motto was built at, such as v0.1.4, or
+        (devel) for a build outside a release.
 
     help, --help
         Print this page.
