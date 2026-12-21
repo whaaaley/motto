@@ -16,12 +16,30 @@ behavior = "motto's CI runs motto's own checks, on one platform"
 why = "Only canon ships a binary for each platform, and only saga a Linux archive; the others are installed with go install."
 verdict = "project"
 behavior = "motto's release carries no files"
+[files.".gitignore"]
+
+[[files.".gitignore".b3e042729834]]
+why = "Each project ignores the shared local files plus the folders only it makes."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".9fa021a49021]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
+[files."scripts/bench"]
+
+[[files."scripts/bench".file]]
+why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
+[files."scripts/bench-compare.sh"]
+
+[[files."scripts/bench-compare.sh".file]]
+why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
 [files."scripts/check"]
 
 [[files."scripts/check".0df23a85058e]]

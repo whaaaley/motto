@@ -10,6 +10,12 @@ behavior = "motto's CI runs motto's own checks, on one platform"
 why = "canon and parity run checks of their own, on more platforms or with Node."
 verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
+[files.".gitignore"]
+
+[[files.".gitignore".b26dfa28e500]]
+why = "Each project ignores the shared local files plus the folders only it makes."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
 [files.".hooks/commit-msg"]
 
 [[files.".hooks/commit-msg".9fa021a49021]]
@@ -22,6 +28,27 @@ behavior = "motto's commits are checked by the code they change"
 why = "parity alone keeps a post-commit that reruns its own check."
 verdict = "project"
 behavior = "motto runs no post-commit hook"
+[files."scripts/bench"]
+
+[[files."scripts/bench".0b698629a811]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
+[[files."scripts/bench".13f4cb4989ca]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
+[[files."scripts/bench".51e51839d4c7]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
+[[files."scripts/bench".72bb8724bb64]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
 [files."scripts/check"]
 
 [[files."scripts/check".10e2d2ba58d3]]
@@ -48,6 +75,18 @@ behavior = "scripts/check runs motto's own lint, test and rule checks"
 why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
 verdict = "project"
 behavior = "scripts/check runs motto's own lint, test and rule checks"
+[files."scripts/hooks/post-commit"]
+
+[[files."scripts/hooks/post-commit".file]]
+why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
+[files."scripts/issues"]
+
+[[files."scripts/issues".file]]
+why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+verdict = "project"
+behavior = "which local files git leaves out, and which scripts the project runs"
 [files."scripts/loc.sh"]
 
 [[files."scripts/loc.sh".1485b863bc84]]
