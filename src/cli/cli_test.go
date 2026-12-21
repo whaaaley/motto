@@ -46,3 +46,16 @@ func TestRun(t *testing.T) {
 		t.Errorf("a bad config: exit %d, stderr %q", code, stderr.String())
 	}
 }
+
+func BenchmarkRun(b *testing.B) {
+	b.Chdir(b.TempDir())
+	if err := os.WriteFile("message", []byte("feat: add a flag\n"), 0o644); err != nil {
+		b.Fatal(err)
+	}
+	b.ReportAllocs()
+	for b.Loop() {
+		if Run([]string{"--file", "message"}, &bytes.Buffer{}, &bytes.Buffer{}) != 0 {
+			b.Fatal("motto refused feat: add a flag")
+		}
+	}
+}
