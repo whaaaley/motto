@@ -131,7 +131,7 @@ Fenced code holds none, so a mention of one in the text or an example counts for
 The chart counts motto's Go code and commitlint's TypeScript, all its packages together, with tests but without blanks, comments or generated code.
 `scripts/loc.sh` draws it again from the tracked files.
 
-## Compared with commitlint
+## Compared with other tools
 
 [commitlint](https://commitlint.js.org/) checks the same kind of commit message.
 The table compares motto's defaults with `@commitlint/config-conventional`:
