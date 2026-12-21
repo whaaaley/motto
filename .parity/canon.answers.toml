@@ -18,7 +18,7 @@ verdict = "project"
 behavior = "motto's release carries no files"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".8dccb8e1da41]]
+[[files.".hooks/commit-msg".9fa021a49021]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
