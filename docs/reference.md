@@ -2,7 +2,8 @@
 
 [Back to the README](../README.md)
 
-The full behavior of the `commit` package's parser.
+When the `commit` package's parser marks a message breaking, and how `Is` compares a type.
+The subject rules `Parse` checks are those [What it does](../README.md#what-it-does) lists.
 
 ## The parser
 
