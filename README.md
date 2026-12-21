@@ -179,6 +179,7 @@ Run each check from the repository's root:
 - `scripts/check lint` checks formatting with `gofmt`, runs `go vet ./...` for Linux, macOS and Windows, and fails when `results-size.svg` shows a different line count from the tracked files.
 - `scripts/check test` runs `go test ./...`.
 - `scripts/check decisions` runs [canon](https://github.com/whaaaley/canon) on the rules in `.canon/`.
+- `scripts/check github` checks the GitHub page with `gh`: a description of 115 to 140 characters, a website, at least five topics including `go`, and the README's badge block.
 
 ## Releases
 
