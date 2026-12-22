@@ -111,7 +111,7 @@ verdict = "project"
 behavior = "scripts/check runs motto's own lint, test and rule checks"
 [files."scripts/compared"]
 
-[[files."scripts/compared".200e0dc2f2c1]]
+[[files."scripts/compared".28560944cdfd]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
