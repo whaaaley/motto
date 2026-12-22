@@ -2,14 +2,14 @@
 [files.".github/workflows/check.yaml"]
 
 [[files.".github/workflows/check.yaml".5ee18547040e]]
-why = "canon and parity run checks of their own, on more platforms or with Node."
+why = "Only parity needs Node, to check its layout with konsistent, and it holds code for Windows alone, so it tests on three systems."
 verdict = "project"
-behavior = "motto's CI runs motto's own checks, on one platform"
+behavior = "motto's CI runs motto's own checks"
 
-[[files.".github/workflows/check.yaml".86ef50d44108]]
-why = "canon and parity run checks of their own, on more platforms or with Node."
+[[files.".github/workflows/check.yaml".e5aadf673ce6]]
+why = "Only parity needs Node, to check its layout with konsistent, and it holds code for Windows alone, so it tests on three systems."
 verdict = "project"
-behavior = "motto's CI runs motto's own checks, on one platform"
+behavior = "motto's CI runs motto's own checks"
 [files.".gitignore"]
 
 [[files.".gitignore".c413fb8c2a67]]
@@ -42,6 +42,11 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."docs/reference.md"]
 
+[[files."docs/reference.md".248725462dc5]]
+why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+
 [[files."docs/reference.md".3681991bfa04]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
@@ -53,11 +58,6 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 
 [[files."docs/reference.md".8a3023d12fe5]]
-why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
-verdict = "project"
-behavior = "what each project's long-form docs say"
-
-[[files."docs/reference.md".cc98df90ef43]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
