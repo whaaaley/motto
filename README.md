@@ -170,12 +170,12 @@ The table compares motto's defaults with `cog verify` and `@commitlint/config-co
 
 | | motto | cocogitto | commitlint |
 |---|---|---|---|
-| Longest subject line | 72 characters | no limit | 100 characters |
-| A body or footers | refused | accepted | accepted |
+| Longest Conventional Commits line | 72 characters | no limit | 100 characters |
+| A body or footers under such a line | refused | accepted | accepted |
 | `Co-Authored-By:` and `Generated with` | refused | accepted | accepted |
 | A capital or a full stop in `feat: Add a flag.` | accepted | accepted | refused |
 | A capital in the type, as in `Feat:` | refused | accepted | refused |
-| A subject git writes, such as a merge or a `fixup!` | accepted | refused | accepted |
+| A message git writes, such as a merge, a revert with its body or a `fixup!`, at any length | accepted | refused | accepted |
 | A type of the project's own | listed in `motto.toml` | listed in `cog.toml` | listed in its config's `type-enum` rule |
 
 Choose commitlint when a team wants rules of its own for each part of the message, and cocogitto when one tool should also number releases and write the changelog.

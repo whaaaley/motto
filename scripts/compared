@@ -43,6 +43,8 @@ try 001 "feat: Add a flag."
 try 101 "Feat: add a flag"
 try 010 "Merge branch 'side'"
 try 010 "fixup! feat: add a flag"
+try 010 "Merge branch '$(printf '%080d' 0)'"
+try 010 "Revert \"feat: add a flag\"\n\nThis reverts commit 0123456789."
 try 111 "wip: add a flag"
 # The same type, once each tool's settings list it.
 printf 'version = 1\ntypes = ["wip"]\n' >motto.toml
