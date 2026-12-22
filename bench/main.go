@@ -1,10 +1,8 @@
-//go:build unix
-
-// Command bench times motto against commitlint and writes results.json and results.svg.
+// Command bench times motto against cocogitto and commitlint on one commit message, and writes results.json, results-time.svg and results-memory.svg.
 package main
 
 import (
-	"bytes"
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -14,7 +12,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"syscall"
 	"time"
 )
 
@@ -35,93 +32,98 @@ type row struct {
 }
 
 func main() {
-	if len(os.Args) != 7 {
-		fail("usage: bench <runs> <message file> <motto> <version> <commitlint's cli.js> <version>")
+	if len(os.Args) != 11 {
+		fail("usage: bench <runs> <load> <GNU time> <folder> <motto> <version> <cog> <version> <commitlint's cli.js> <version>")
 	}
 	runs, err := strconv.Atoi(os.Args[1])
 	if err != nil || runs < 1 {
 		fail("bench: the runs must be a positive number")
 	}
-	message, err := os.ReadFile(os.Args[2])
-	if err != nil {
-		fail("bench: " + err.Error())
-	}
+	gnuTime, folder, peak := os.Args[3], os.Args[4], filepath.Join(os.Args[4], "peak")
 	rows := []*row{
-		{Tool: "motto", Version: os.Args[4], command: []string{os.Args[3], "--file", os.Args[2]}},
-		{Tool: "commitlint", Version: os.Args[6], command: []string{"node", os.Args[5]}},
+		{Tool: "motto", Version: os.Args[6], command: []string{os.Args[5], "--file"}},
+		{Tool: "cocogitto", Version: os.Args[8], command: []string{os.Args[7], "verify", "--file"}},
+		{Tool: "commitlint", Version: os.Args[10], command: []string{"node", os.Args[9], "--edit"}},
 	}
-	// The tools take turns, so a busy moment slows both, and the first three rounds only warm the caches.
+	// Each tool must refuse the bad message, so a tool that checks nothing is never timed.
+	for _, r := range rows {
+		run(folder, r, 1, append(slices.Clone(r.command), "bad"))
+		r.command = append(r.command, "message")
+	}
+	// The tools take turns, so a busy moment slows them all, and the first three rounds only warm the caches.
 	for i := range runs + 3 {
 		for _, r := range rows {
-			command := exec.Command(r.command[0], r.command[1:]...)
-			// commitlint looks for its config in the folder it runs in, which holds no motto.toml, so both run on defaults.
-			command.Dir, command.Stdin = filepath.Dir(os.Args[2]), bytes.NewReader(message)
-			start := time.Now()
-			out, err := command.CombinedOutput()
-			took := time.Since(start)
-			if err != nil {
-				fail(fmt.Sprintf("bench: %s: %v: %s", r.Tool, err, out))
+			took := run(folder, r, 0, r.command)
+			// A process started from here counts this program's own memory in its peak on Linux, so the much smaller GNU time starts the one measured.
+			run(folder, r, 0, append([]string{gnuTime, "-q", "-f", "%M", "-o", peak}, r.command...))
+			text, err := os.ReadFile(peak)
+			kib, bad := strconv.ParseFloat(strings.TrimSpace(string(text)), 64)
+			if err := cmp.Or(err, bad); err != nil {
+				fail("bench: " + err.Error())
 			}
 			if i >= 3 {
-				r.times = append(r.times, float64(took.Microseconds())/1000)
-				r.peaks = append(r.peaks, peak(command.ProcessState))
+				r.times, r.peaks = append(r.times, took), append(r.peaks, kib/1024)
 			}
 		}
 	}
 	for _, r := range rows {
 		r.Time, r.Memory = summary(r.times), summary(r.peaks)
 	}
-	text, err := json.MarshalIndent(map[string]any{"go": runtime.Version(), "platform": runtime.GOOS, "arch": runtime.GOARCH, "runs": runs, "rows": rows}, "", "  ")
-	if err == nil {
-		err = os.WriteFile("results.json", append(text, '\n'), 0o644)
-	}
-	if err == nil {
-		err = os.WriteFile("results.svg", []byte(chart(rows)), 0o644)
-	}
+	text, err := json.MarshalIndent(map[string]any{"go": runtime.Version(), "platform": runtime.GOOS, "arch": runtime.GOARCH, "load": os.Args[2], "runs": runs, "rows": rows}, "", "  ")
 	if err != nil {
 		fail("bench: " + err.Error())
 	}
+	write("results.json", string(text)+"\n")
+	write("results-time.svg", chart("Time to check one commit message, median", "ms", rows, func(r *row) spread { return r.Time }))
+	write("results-memory.svg", chart("Peak memory of the largest process, median", "MiB", rows, func(r *row) spread { return r.Memory }))
 }
 
-// peak gives the most memory the process held in MiB, which macOS counts in bytes and the others in KiB.
-func peak(state *os.ProcessState) float64 {
-	most := float64(state.SysUsage().(*syscall.Rusage).Maxrss) / 1024
-	if runtime.GOOS == "darwin" {
-		most /= 1024
+// run gives the milliseconds the command took, and stops the benchmark unless it exited with the status wanted.
+func run(folder string, r *row, want int, argv []string) float64 {
+	command := exec.Command(argv[0], argv[1:]...)
+	command.Dir = folder
+	start := time.Now()
+	out, _ := command.CombinedOutput()
+	took := time.Since(start)
+	if code := command.ProcessState.ExitCode(); code != want {
+		fail(fmt.Sprintf("bench: %s exited %d, not %d: %s", r.Tool, code, want, out))
 	}
-	return most
+	return float64(took.Microseconds()) / 1000
 }
 
 func summary(values []float64) spread {
 	slices.Sort(values)
-	return spread{values[0], values[len(values)/2], values[len(values)-1]}
+	n := len(values)
+	return spread{values[0], (values[(n-1)/2] + values[n/2]) / 2, values[n-1]}
 }
 
-func chart(rows []*row) string {
+func chart(title, unit string, rows []*row, pick func(*row) spread) string {
 	var out strings.Builder
-	y := 0
-	text := func(x int, class, anchor, value string) {
-		fmt.Fprintf(&out, `<text x="%d" y="%d" class="%s" text-anchor="%s">%s</text>`+"\n", x, y+11, class, anchor, value)
+	most := 0.0
+	for _, r := range rows {
+		most = max(most, pick(r).Median)
 	}
-	section := func(title, unit string, pick func(*row) spread) {
-		text(0, "heading", "start", title)
-		y += 22
-		most := max(pick(rows[0]).Median, pick(rows[1]).Median)
-		for _, r := range rows {
-			value := pick(r).Median
-			text(0, "label", "start", r.Tool+" "+r.Version)
-			fmt.Fprintf(&out, `<rect x="190" y="%d" width="%.1f" height="14" rx="2" fill="#2f81f7"/>`+"\n", y, max(1, value/most*430))
-			text(720, "label", "end", fmt.Sprintf("%.1f %s", value, unit))
-			y += 22
+	for i, r := range rows {
+		value, y, class := pick(r).Median, 44+22*i, "theirs"
+		if i == 0 {
+			class = "ours"
 		}
-		y += 12
+		fmt.Fprintf(&out, `<text x="0" y="%d" class="label">%s %s</text>
+<rect x="130" y="%d" width="%.1f" height="14" rx="3" class="%s"/>
+<text x="720" y="%d" text-anchor="end" class="value">%.1f %s</text>
+`, y, r.Tool, r.Version, y-11, value/most*480, class, y, value, unit)
 	}
-	section("Time per message, median", "ms", func(r *row) spread { return r.Time })
-	section("Peak memory, median", "MiB", func(r *row) spread { return r.Memory })
-	return fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 %d" role="img" aria-label="Time and peak memory of motto and commitlint">
-<style>text{font:12px ui-sans-serif,system-ui,sans-serif}.label{fill:#6e7781}.heading{fill:#8c959f;font-weight:600}</style>
+	return fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 %d" role="img" aria-label="%s, of motto, cocogitto and commitlint">
+<style>.label, .value, .title { font: 13px ui-sans-serif, system-ui, sans-serif; fill: #6e7781 } .title { font-size: 14px; font-weight: 600 } .value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px } .theirs { fill: #8c959f; fill-opacity: 0.6 } .ours { fill: #2f81f7 }</style>
+<text x="0" y="16" class="title">%s</text>
 %s</svg>
-`, y-12, out.String())
+`, 28+22*len(rows), title, title, out.String())
+}
+
+func write(name, text string) {
+	if err := os.WriteFile(name, []byte(text), 0o644); err != nil {
+		fail("bench: " + err.Error())
+	}
 }
 
 func fail(reason string) {

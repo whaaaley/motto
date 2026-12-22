@@ -34,19 +34,75 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
-[[files."scripts/bench".file]]
-why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
+[[files."scripts/bench".11e0a49e7122]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
-behavior = "which local files git leaves out, and which scripts the project runs"
+behavior = "which programs scripts/bench builds and times"
+
+[[files."scripts/bench".360ebcd12af0]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
+
+[[files."scripts/bench".42b2a941fe1c]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
+
+[[files."scripts/bench".46b8b41ac2a3]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
 [files."scripts/check"]
 
 [[files."scripts/check".dfdad1403b6b]]
 why = "Each project's checks differ by what it builds and tests; the github function is the same in every project."
 verdict = "project"
 behavior = "scripts/check runs motto's own lint, test and rule checks"
+[files."scripts/compared"]
+
+[[files."scripts/compared".0e5ff2183c49]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".3ef055112111]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".6b419ea77545]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".81a2bbce5929]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".8cafe3d895ac]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".98f35ce7cd6f]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".d40d352188ce]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
+[[files."scripts/compared".d68ca2821ec4]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
 [files."scripts/loc.sh"]
 
-[[files."scripts/loc.sh".1485b863bc84]]
+[[files."scripts/loc.sh".79e35a3e3499]]
 why = "Line 3 names each repo's own code and the tools it is compared with."
 verdict = "project"
 behavior = "motto's chart compares motto with commitlint"

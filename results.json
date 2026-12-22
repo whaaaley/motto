@@ -1,0 +1,51 @@
+{
+  "arch": "amd64",
+  "go": "go1.27.4",
+  "load": "1.28",
+  "platform": "linux",
+  "rows": [
+    {
+      "tool": "motto",
+      "version": "v0.2.11",
+      "time": {
+        "min": 1.424,
+        "median": 1.598,
+        "max": 2.863
+      },
+      "memory": {
+        "min": 2.8515625,
+        "median": 3.1015625,
+        "max": 3.2265625
+      }
+    },
+    {
+      "tool": "cocogitto",
+      "version": "v7.0.0",
+      "time": {
+        "min": 1.991,
+        "median": 2.176,
+        "max": 3.65
+      },
+      "memory": {
+        "min": 6.328125,
+        "median": 6.328125,
+        "max": 6.328125
+      }
+    },
+    {
+      "tool": "commitlint",
+      "version": "v21.3.0",
+      "time": {
+        "min": 336.189,
+        "median": 364.4035,
+        "max": 446.133
+      },
+      "memory": {
+        "min": 85.375,
+        "median": 86.451171875,
+        "max": 87.328125
+      }
+    }
+  ],
+  "runs": 100
+}

@@ -131,35 +131,60 @@ c, err := commit.Parse("fix(cli)!: drop a flag")
 
 ## Performance
 
+`scripts/bench` times motto's newest tag against [cocogitto](https://docs.cocogitto.io/) and [commitlint](https://commitlint.js.org/), and takes the `cog` program as a path:
+
+```sh
+BENCH_RUNS=100 scripts/bench "$(command -v cog)"
+```
+
+It installs commitlint with npm, and needs Node and GNU time, which macOS names `gtime`.
+It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LOAD=1` is set, and `results.json` records the load.
+
+### Time
+
+<img src="results-time.svg" width="100%" alt="Time of motto, cocogitto and commitlint to check one commit message">
+
+Each tool checks `feat: add a flag` from a file, as a commit-msg hook does, 100 times in turn, after three rounds that are not counted.
+Each must also refuse `add a flag` before the timing starts.
+The median is 1.6 ms for motto, 2.2 ms for cocogitto and 364 ms for commitlint, which starts Node for each message.
+
+### Memory
+
+<img src="results-memory.svg" width="100%" alt="Peak memory of motto, cocogitto and commitlint checking one commit message">
+
+Memory is the peak of the largest process in one run: 3.1 MiB for motto, 6.3 MiB for cocogitto and 86.5 MiB for commitlint.
+
 ### Size
 
-<img src="results-size.svg" width="100%" alt="Lines of code of motto and commitlint">
+<img src="results-size.svg" width="100%" alt="Lines of code of motto, cocogitto and commitlint">
 
-The chart counts motto's Go code and commitlint's TypeScript, all its packages together, with tests but without blanks, comments or generated code.
+The chart counts motto's Go code, cocogitto's Rust and commitlint's TypeScript, all its packages together, with tests but without blanks, comments or generated code.
+Cocogitto also numbers releases and writes changelogs, which its count includes.
 `scripts/loc.sh` draws it again from the tracked files.
 
 ## Compared with other tools
 
-[commitlint](https://commitlint.js.org/) checks the same kind of commit message.
-The table compares motto's defaults with `@commitlint/config-conventional`:
+[commitlint](https://commitlint.js.org/) and [cocogitto](https://docs.cocogitto.io/), whose program is `cog`, check the same kind of commit message.
+The table compares motto's defaults with `cog verify` and `@commitlint/config-conventional`, and `scripts/compared` tries its rows on all three tools:
 
-| | motto | commitlint |
-|---|---|---|
-| Needs | one binary | Node and its packages |
-| Longest subject line | 72 characters | 100 characters |
-| A body or footers | refused | accepted |
-| `Co-Authored-By:` and `Generated with` | refused | accepted |
-| A capital or a full stop in `feat: Add a flag.` | accepted | refused |
-| Settings | types and scopes | a rule for each part of the message, shared configs and plugins |
+| | motto | cocogitto | commitlint |
+|---|---|---|---|
+| Longest subject line | 72 characters | no limit | 100 characters |
+| A body or footers | refused | accepted | accepted |
+| `Co-Authored-By:` and `Generated with` | refused | accepted | accepted |
+| A capital or a full stop in `feat: Add a flag.` | accepted | accepted | refused |
+| A capital in the type, as in `Feat:` | refused | accepted | refused |
+| A subject git writes, such as a merge or a `fixup!` | accepted | refused | accepted |
+| A type of the project's own | listed in `motto.toml` | listed in `cog.toml` | listed in its config's `type-enum` rule |
 
-Choose commitlint when commits carry a body, or when a team wants rules of its own.
+Choose commitlint when a team wants rules of its own for each part of the message, and cocogitto when one tool should also number releases and write the changelog.
 
 ## Project structure
 
 ```
 main.go                       entry point
 commit/                       the Conventional Commits parser, which other programs can import
-bench/                        the program scripts/bench times both tools with
+bench/                        the program scripts/bench times the three tools with
 src/
   cli/                        the command, its usage page and its exit codes
   rules/                      motto.toml, what git adds to a message, and the rules a subject keeps
@@ -171,10 +196,14 @@ AGENTS.md, CLAUDE.md          links to this README, for coding agents
 .hooks/                       the maintainer's Git hooks
 .parity/                      which files motto keeps in step with its sibling projects
 .gitattributes                checks every text file out with LF line endings, on every platform
+results.json                  benchmark measurements
+results-time.svg              the time chart above, drawn from results.json
+results-memory.svg            the memory chart above, drawn from results.json
 results-size.svg              the lines-of-code chart above
 scripts/
   check                       runs the lint, test and rule checks
-  bench                       times motto against commitlint
+  bench                       times motto against cocogitto and commitlint
+  compared                    tries each row of the comparison table
   loc.sh                      draws results-size.svg
 .github/
   workflows/                  runs the checks, and releases main once they pass

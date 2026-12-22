@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ "$#" = 1 ] || { echo "usage: scripts/compared <cog>" >&2; exit 2; }
+cog=$(realpath "$1")
+cd "$(dirname "$0")/.."
+
+# Tries each row of the README's Compared with other tools table on this checkout's motto, the cog program given and the commitlint scripts/bench times.
+# It prints each message a tool judges another way than the table says, and exits 1 when there is one. It needs Node and npm.
+commitlint=$(sed -n 's/^commitlint=\([0-9.]*\).*/\1/p' scripts/bench)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+go build -o "$work/motto" .
+cd "$work"
+npm install --ignore-scripts --no-audit --no-fund --silent "@commitlint/cli@$commitlint" "@commitlint/config-conventional@$commitlint"
+echo 'export default { extends: ["@commitlint/config-conventional"] }' >commitlint.config.mjs
+# cog names the author it reads from the repository, so the folder is one.
+git init -q .
+git config user.name bench
+git config user.email bench@example.com
+bad=0
+
+# Expects the exit statuses $1 from motto, cog and commitlint, in that order, on the message $2: 0 accepts it and 1 refuses it.
+try() {
+  local got=
+  printf '%b\n' "$2" >message
+  for tool in "./motto --file" "$cog verify --file" "node node_modules/@commitlint/cli/cli.js --edit"; do
+    if $tool message >/dev/null 2>&1; then got+=0; else got+=$?; fi
+  done
+  [ "$got" = "$1" ] || { echo "$2: wanted $1, got $got"; bad=1; }
+}
+
+long=$(printf 'feat: %066d' 0)
+try 000 "$long"
+try 100 "${long}0"
+try 100 "$long$(printf '%028d' 0)"
+try 101 "$long$(printf '%029d' 0)"
+try 101 "$long$(printf '%01000d' 0)"
+try 100 "feat: add a flag\n\nIt needs a reason."
+try 100 "feat: add a flag\n\nRefs: 12"
+try 100 "feat: add a flag\n\nCo-Authored-By: A <a@example.com>"
+try 100 "feat: add a flag\n\nGenerated with a tool"
+try 001 "feat: Add a flag."
+try 101 "Feat: add a flag"
+try 010 "Merge branch 'side'"
+try 010 "fixup! feat: add a flag"
+try 111 "wip: add a flag"
+# The same type, once each tool's settings list it.
+printf 'version = 1\ntypes = ["wip"]\n' >motto.toml
+printf '[commit_types]\nwip = { changelog_title = "Unfinished" }\n' >cog.toml
+echo 'export default { extends: ["@commitlint/config-conventional"], rules: { "type-enum": [2, "always", ["wip"]] } }' >commitlint.config.mjs
+try 000 "wip: add a flag"
+exit "$bad"
