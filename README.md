@@ -152,7 +152,8 @@ The median is 1.6 ms for motto, 2.2 ms for cocogitto and 364 ms for commitlint, 
 
 <img src="results-memory.svg" width="100%" alt="Peak memory of motto, cocogitto and commitlint checking one commit message">
 
-Memory is the peak of the largest process in one run: 3.1 MiB for motto, 6.3 MiB for cocogitto and 86.5 MiB for commitlint.
+Memory is the peak of the largest process in one run.
+The median is 3.1 MiB for motto, 6.3 MiB for cocogitto and 86.5 MiB for commitlint.
 
 ### Size
 
