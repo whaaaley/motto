@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-When the `commit` package's parser marks a message breaking, and how `Is` compares a type.
+This page says when the `commit` package's parser marks a message as breaking, and how `Is` compares a type.
 The subject rules `Parse` checks are those [What it does](../README.md#what-it-does) lists.
 
 ## The parser

@@ -38,7 +38,7 @@ To check every commit in a repository, write this as `.hooks/commit-msg`, with t
 
 ```sh
 #!/bin/sh
-exec go run github.com/whaaaley/motto@v0.1.2 --file "$1"
+exec go run github.com/whaaaley/motto@v0.2.11 --file "$1"
 ```
 
 Then run `git config core.hooksPath .hooks` in each clone.
