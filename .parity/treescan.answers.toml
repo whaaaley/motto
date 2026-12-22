@@ -22,6 +22,11 @@ verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
+[[files.".github/workflows/release.yaml".692588893bb4]]
+why = "treescan is a library, so its release step needs no tag output for a later job."
+verdict = "project"
+behavior = "motto's release step prints its tag"
+
 [[files.".github/workflows/release.yaml".a0764d56962c]]
 why = "treescan is a library, so its release step needs no tag output for a later job."
 verdict = "project"
@@ -36,14 +41,9 @@ behavior = "motto releases a command after one check job"
 why = "The comments describe each project's own jobs and what it ships."
 verdict = "project"
 behavior = "motto releases a command after one check job"
-
-[[files.".github/workflows/release.yaml".fda4d157a3ce]]
-why = "treescan is a library, so its release step needs no tag output for a later job."
-verdict = "project"
-behavior = "motto's release step prints its tag"
 [files.".hooks/commit-msg"]
 
-[[files.".hooks/commit-msg".443ff443a682]]
+[[files.".hooks/commit-msg".5327a941a446]]
 why = "motto runs its own source, where the others run the release they pin."
 verdict = "project"
 behavior = "motto's commits are checked by the code they change"
