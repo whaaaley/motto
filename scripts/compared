@@ -19,13 +19,18 @@ git config user.name bench
 git config user.email bench@example.com
 bad=0
 
+# Prints the exit status of the command given on the file message.
+judge() {
+  local code=0
+  "$@" message >/dev/null 2>&1 || code=$?
+  printf %s "$code"
+}
+
 # Expects the exit statuses $1 from motto, cog and commitlint, in that order, on the message $2: 0 accepts it and 1 refuses it.
 try() {
-  local got=
+  local got
   printf '%b\n' "$2" >message
-  for tool in "./motto --file" "$cog verify --file" "node node_modules/@commitlint/cli/cli.js --edit"; do
-    if $tool message >/dev/null 2>&1; then got+=0; else got+=$?; fi
-  done
+  got=$(judge ./motto --file; judge "$cog" verify --file; judge node node_modules/@commitlint/cli/cli.js --edit)
   [ "$got" = "$1" ] || { echo "$2: wanted $1, got $got"; bad=1; }
 }
 
