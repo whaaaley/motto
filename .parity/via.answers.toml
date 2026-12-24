@@ -29,12 +29,12 @@ why = "Each project's docs describe its own commands, formats and benchmarks und
 verdict = "project"
 behavior = "what each project's long-form docs say"
 
-[[files."docs/reference.md".6d28e58c9822]]
+[[files."docs/reference.md".599a322e59b8]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
 
-[[files."docs/reference.md".71d88112c188]]
+[[files."docs/reference.md".6d28e58c9822]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
@@ -87,12 +87,12 @@ why = "Each project's comparison table names its own competitors, so the command
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".3a746b71da7e]]
+[[files."scripts/compared".2d9cbd5ffde2]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".3d3c7af488c5]]
+[[files."scripts/compared".3a746b71da7e]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
