@@ -15,14 +15,14 @@ Give it a message, or let a git hook give it every commit, and it refuses one th
 
 ### Install
 
-Motto checks the commits of a repository in any language, and only motto itself needs Go.
-To install it, use the Go version listed in [go.mod](go.mod), or later:
+With [Go](https://go.dev/dl/) 1.21 or later, run:
 
 ```sh
 go install github.com/whaaaley/motto@latest
+motto --version
 ```
 
-`go install` puts `motto` in Go's bin folder, usually `~/go/bin`, which needs to be on your `PATH`.
+If the second line says `command not found`, add Go's bin folder, usually `~/go/bin`, to your `PATH`.
 
 ### First run
 
