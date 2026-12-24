@@ -29,12 +29,12 @@ why = "Each project's docs describe its own commands, formats and benchmarks und
 verdict = "project"
 behavior = "what each project's long-form docs say"
 
-[[files."docs/reference.md".5c32a229cf6b]]
+[[files."docs/reference.md".6d28e58c9822]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
 
-[[files."docs/reference.md".702d0a8df8c1]]
+[[files."docs/reference.md".71d88112c188]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
@@ -118,7 +118,7 @@ verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 [files."scripts/loc.sh"]
 
-[[files."scripts/loc.sh".ef272b120f17]]
-why = "Line 3 names each repo's own code and the tools it is compared with."
+[[files."scripts/loc.sh".a6e2d7b964b6]]
+why = "Line 3 names each project's own code and the tools it is compared with."
 verdict = "project"
-behavior = "motto's chart compares motto with commitlint"
+behavior = "which code each project's size chart counts"
