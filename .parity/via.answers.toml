@@ -45,7 +45,12 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
-[[files."scripts/bench".613be01fec02]]
+[[files."scripts/bench".1648281d3265]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
+
+[[files."scripts/bench".6377a8238a7e]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"
@@ -60,17 +65,12 @@ why = "Each project's benchmark times its own command, against the tools closest
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"
 
+[[files."scripts/bench".97b192eef0d8]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
+
 [[files."scripts/bench".9fb924ba0d1a]]
-why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
-verdict = "project"
-behavior = "which programs scripts/bench builds and times"
-
-[[files."scripts/bench".e187aa9b9ea6]]
-why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
-verdict = "project"
-behavior = "which programs scripts/bench builds and times"
-
-[[files."scripts/bench".ea4143187c2f]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"
@@ -87,12 +87,12 @@ why = "Each project's comparison table names its own competitors, so the command
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".2d5b14eb8f7f]]
+[[files."scripts/compared".3a746b71da7e]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".4c7954ebc8d4]]
+[[files."scripts/compared".3d3c7af488c5]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
@@ -102,23 +102,23 @@ why = "Each project's comparison table names its own competitors, so the command
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".5a4c65a3ed52]]
+[[files."scripts/compared".ae2dece2f197]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".61c874b56ef1]]
+[[files."scripts/compared".c707e9c193f8]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
-[[files."scripts/compared".e529bf871a32]]
+[[files."scripts/compared".d72c051f1d92]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 [files."scripts/loc.sh"]
 
-[[files."scripts/loc.sh".a6e2d7b964b6]]
+[[files."scripts/loc.sh".ef2c9b0816ff]]
 why = "Line 3 names each project's own code and the tools it is compared with."
 verdict = "project"
 behavior = "which code each project's size chart counts"

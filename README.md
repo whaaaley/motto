@@ -8,25 +8,12 @@
 
 Motto is a command-line tool that checks that a commit message is one [Conventional Commits](https://www.conventionalcommits.org/) line, `<type>[(<scope>)][!]: <description>`.
 Its parser is also a Go package, `github.com/whaaaley/motto/commit`.
-Install it with `go install github.com/whaaaley/motto@latest`; [Install](#install) shows how to check every commit in a repository.
 
-```sh
-motto "feat(cli): add a flag"
-# prints nothing and exits 0
+Give it a message, or let a git hook give it every commit, and it refuses one that breaks the form and says what to write instead.
 
-motto "added a flag"
-# motto: "added a flag" is not <type>[(<scope>)][!]: <description>
-# next: write it like feat: add a check, or fix(cli)!: drop a flag
-```
+## Quick start
 
-## Background
-
-A history where every commit is one typed line can be read at a glance, and a program can number releases from it.
-That holds only while every commit keeps to it, so motto refuses the ones that do not at the moment they are written, and says what to write instead.
-
-Motto and [cadence](https://github.com/whaaaley/cadence), which numbers releases, read commits with the same parser, so the two never disagree on what a commit says.
-
-## Install
+### Install
 
 Motto checks the commits of a repository in any language, and only motto itself needs Go.
 To install it, use the Go version listed in [go.mod](go.mod), or later:
@@ -34,6 +21,21 @@ To install it, use the Go version listed in [go.mod](go.mod), or later:
 ```sh
 go install github.com/whaaaley/motto@latest
 ```
+
+`go install` puts `motto` in Go's bin folder, usually `~/go/bin`, which needs to be on your `PATH`.
+
+### First run
+
+```sh
+motto "added a flag"
+# motto: "added a flag" is not <type>[(<scope>)][!]: <description>
+# next: write it like feat: add a check, or fix(cli)!: drop a flag
+
+motto "feat(cli): add a flag"
+# prints nothing and exits 0
+```
+
+### Check every commit
 
 To check every commit in a repository, write this as `.hooks/commit-msg`, with the version you want, and make it executable:
 
@@ -43,6 +45,14 @@ exec go run github.com/whaaaley/motto@v0.2.26 --file "$1"
 ```
 
 Then run `git config core.hooksPath .hooks` in each clone.
+From then on, git refuses a commit whose message motto refuses.
+
+## Background
+
+A history where every commit is one typed line can be read at a glance, and a program can number releases from it.
+That holds only while every commit keeps to it, so motto refuses the ones that do not at the moment they are written, and says what to write instead.
+
+Motto and [cadence](https://github.com/whaaaley/cadence), which numbers releases, read commits with the same parser, so the two never disagree on what a commit says.
 
 ## Usage
 
