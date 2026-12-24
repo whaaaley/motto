@@ -112,7 +112,7 @@ func TestClean(t *testing.T) {
 }
 
 func TestFromGit(t *testing.T) {
-	for message, want := range map[string]bool{"Merge branch 'a'": true, "Revert \"feat: a\"\n\nThis reverts": true, "fixup! a": true, "squash! a": true, "amend! a": true, "Merged a": false, "revert: a": false} {
+	for message, want := range map[string]bool{"Merge branch 'a'": true, "Revert \"feat: a\"\n\nThis reverts": true, "Reapply \"feat: a\"\n\nThis reverts": true, "Reapplied a": false, "fixup! a": true, "squash! a": true, "amend! a": true, "Merged a": false, "revert: a": false} {
 		if got := FromGit(message); got != want {
 			t.Errorf("%q: got %v", message, got)
 		}

@@ -89,7 +89,7 @@ func Clean(message string) string {
 
 // FromGit reports whether git itself wrote the subject, as it does for a merge, a revert or an autosquash commit.
 func FromGit(message string) bool {
-	return slices.ContainsFunc([]string{"Merge ", `Revert "`, "fixup! ", "squash! ", "amend! "}, func(start string) bool {
+	return slices.ContainsFunc([]string{"Merge ", `Revert "`, `Reapply "`, "fixup! ", "squash! ", "amend! "}, func(start string) bool {
 		return strings.HasPrefix(message, start)
 	})
 }
