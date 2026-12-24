@@ -41,12 +41,6 @@ behavior = "motto releases a command after one check job"
 why = "The comments describe each project's own jobs and what it ships."
 verdict = "project"
 behavior = "motto releases a command after one check job"
-[files.".hooks/commit-msg"]
-
-[[files.".hooks/commit-msg".7b46492782cc]]
-why = "motto runs its own source, where the others run the release they pin."
-verdict = "project"
-behavior = "motto's commits are checked by the code they change"
 [files."docs/benchmarks.md"]
 
 [[files."docs/benchmarks.md".file]]
