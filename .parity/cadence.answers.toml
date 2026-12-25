@@ -1,4 +1,10 @@
 [files]
+[files.".github/workflows/check.yaml"]
+
+[[files.".github/workflows/check.yaml".e16e41c3d62b]]
+why = "treescan is a library that builds with and without cgo, so its CI covers three platforms and its third-party sources."
+verdict = "project"
+behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
 [[files.".github/workflows/release.yaml".d6927e320e9b]]
