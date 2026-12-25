@@ -147,7 +147,7 @@ c, err := commit.Parse("fix(cli)!: drop a flag")
 BENCH_RUNS=100 scripts/bench "$(command -v cog)"
 ```
 
-It installs commitlint with npm, and needs Node and GNU time, which macOS names `gtime`.
+It installs commitlint with npm, and needs Node, [hyperfine](https://github.com/sharkdp/hyperfine) and GNU time, which macOS names `gtime`.
 It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LOAD=1` is set, and `results.json` records the load.
 
 ### Time

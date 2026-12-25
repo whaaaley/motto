@@ -6,7 +6,7 @@ cog=$(realpath "$1")
 cd "$(dirname "$0")/.."
 
 # Times motto at its newest tag against the cog program given and commitlint, on one message all three accept, BENCH_RUNS times each (40 by default).
-# It writes results.json, results-time.svg and results-memory.svg, and needs Node, npm and GNU time, which macOS names gtime.
+# It writes results.json, results-time.svg and results-memory.svg, and needs Node, npm, hyperfine and GNU time, which macOS names gtime.
 # It refuses to start while the one-minute load is above 1.5, unless BENCH_ANY_LOAD=1 is set.
 # uptime and the tools translate what they print, and it is read in English.
 export LC_ALL=C
@@ -31,4 +31,15 @@ git -C "$work" config user.name bench
 git -C "$work" config user.email bench@example.com
 echo "feat: add a flag" >"$work/message"
 echo "add a flag" >"$work/bad"
-"$work/bench" "${BENCH_RUNS:-40}" "$load" "$gnutime" "$work" "$work/motto" "$tag" "$cog" "$("$cog" --version | sed 's/^cog /v/')" "$work/node_modules/@commitlint/cli/cli.js" "v$commitlint"
+commands=("$work/motto --file" "$cog verify --file" "node $work/node_modules/@commitlint/cli/cli.js --edit")
+# Each tool must take the good message and refuse the bad one with exit 1, so a tool that checks nothing is never timed.
+for command in "${commands[@]}"; do
+  for try in "message 0" "bad 1"; do
+    code=0
+    (cd "$work" && $command ${try% *}) >"$work/said" 2>&1 || code=$?
+    [ "$code" = "${try#* }" ] || { echo "$command ${try% *} exited $code, not ${try#* }: $(cat "$work/said")" >&2; exit 1; }
+  done
+done
+"$work/bench" "${BENCH_RUNS:-40}" "$load" "$gnutime" "$work" "$work" \
+  "Time to check one commit message, median" "Peak memory of the largest process, median" \
+  motto "$tag" "${commands[0]} message" cocogitto "$("$cog" --version | sed 's/^cog /v/')" "${commands[1]} message" commitlint "v$commitlint" "${commands[2]} message"
