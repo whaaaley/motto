@@ -9,7 +9,7 @@
 Motto is a command-line tool that checks that a commit message is one [Conventional Commits](https://www.conventionalcommits.org/) line, `<type>[(<scope>)][!]: <description>`.
 Its parser is also a Go package, `github.com/whaaaley/motto/commit`.
 
-Give it a message, or let a git hook give it every commit, and it refuses one that breaks the form and says what to write instead.
+Give it a message, or let a git hook give it every commit, and it refuses one that breaks the form and says how to fix it.
 
 ## Quick start
 
