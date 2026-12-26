@@ -32,7 +32,7 @@ verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
 [files.".github/workflows/release.yaml"]
 
-[[files.".github/workflows/release.yaml".7f87e55f803f]]
+[[files.".github/workflows/release.yaml".1b8fa4434d19]]
 why = "Only canon ships a binary for each platform, and only saga a Linux archive; the others are installed with go install."
 verdict = "project"
 behavior = "motto's release carries no files"
@@ -56,12 +56,12 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."docs/reference.md"]
 
-[[files."docs/reference.md".0548c7ac8138]]
+[[files."docs/reference.md".9eabdde5ae08]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
 
-[[files."docs/reference.md".9eabdde5ae08]]
+[[files."docs/reference.md".b5b9eb307a7e]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
@@ -135,17 +135,17 @@ why = "Each project's comparison table names its own competitors, so the command
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
+[[files."scripts/compared".653ec46aa724]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
 [[files."scripts/compared".7ddcc2178333]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
 [[files."scripts/compared".894c3d38b4d2]]
-why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
-verdict = "project"
-behavior = "which tools and rows scripts/compared tries"
-
-[[files."scripts/compared".b2ed83ea24f7]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"

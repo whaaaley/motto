@@ -21,9 +21,9 @@ work=$(mktemp -d)
 trap 'git worktree remove --force "$work/src" 2>/dev/null; rm -rf "$work"' EXIT
 tag=$(git describe --tags --abbrev=0)
 git worktree add -q --detach "$work/src" "$tag"
-(cd "$work/src" && go build -o "$work/motto" .)
+go build -C "$work/src" -o "$work/motto" .
 go build -o "$work/bench" ./bench
-(cd "$work" && npm install --ignore-scripts --no-audit --no-fund --silent "@commitlint/cli@$commitlint" "@commitlint/config-conventional@$commitlint")
+env -C "$work" npm install --ignore-scripts --no-audit --no-fund --silent "@commitlint/cli@$commitlint" "@commitlint/config-conventional@$commitlint"
 echo 'export default { extends: ["@commitlint/config-conventional"] }' >"$work/commitlint.config.mjs"
 # cog names the author it reads from the repository, so the folder is one.
 git init -q "$work"
@@ -36,7 +36,7 @@ commands=("$work/motto --file" "$cog verify --file" "node $work/node_modules/@co
 for command in "${commands[@]}"; do
   for try in "message 0" "bad 1"; do
     code=0
-    (cd "$work" && $command ${try% *}) >"$work/said" 2>&1 || code=$?
+    env -C "$work" $command ${try% *} >"$work/said" 2>&1 || code=$?
     [ "$code" = "${try#* }" ] || { echo "$command ${try% *} exited $code, not ${try#* }: $(cat "$work/said")" >&2; exit 1; }
   done
 done

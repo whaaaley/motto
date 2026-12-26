@@ -177,7 +177,7 @@ Cocogitto also numbers releases and writes changelogs, which its count includes.
 
 ## Compared with other tools
 
-[commitlint](https://commitlint.js.org/) and [cocogitto](https://docs.cocogitto.io/), whose program is `cog`, check the same kind of commit message.
+[Commitlint](https://commitlint.js.org/) and [cocogitto](https://docs.cocogitto.io/), whose program is `cog`, check the same kind of commit message.
 The table compares motto's defaults with `cog verify` and `@commitlint/config-conventional`, and `scripts/compared` tries its rows on all three tools:
 
 | | Motto | cocogitto | commitlint |

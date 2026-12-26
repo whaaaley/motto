@@ -51,6 +51,11 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
+[[files."scripts/bench".422d3cb4b473]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
 [[files."scripts/bench".47901feaefc8]]
 why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
 verdict = "project"
@@ -67,11 +72,6 @@ verdict = "project"
 behavior = "what the benchmark measures"
 
 [[files."scripts/bench".a7d6d0ed4b8e]]
-why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
-verdict = "project"
-behavior = "what the benchmark measures"
-
-[[files."scripts/bench".f19a7e473214]]
 why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
 verdict = "project"
 behavior = "what the benchmark measures"
@@ -114,6 +114,11 @@ why = "Each project's comparison table names its own competitors, so the command
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
+[[files."scripts/compared".0444eccf98b1]]
+why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
+verdict = "project"
+behavior = "which tools and rows scripts/compared tries"
+
 [[files."scripts/compared".4d333e92a4cd]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
@@ -140,11 +145,6 @@ verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
 
 [[files."scripts/compared".edcfb3e70e10]]
-why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
-verdict = "project"
-behavior = "which tools and rows scripts/compared tries"
-
-[[files."scripts/compared".ff54d42e87b0]]
 why = "Each project's comparison table names its own competitors, so the commands tried and the results expected differ."
 verdict = "project"
 behavior = "which tools and rows scripts/compared tries"
