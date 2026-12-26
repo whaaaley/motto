@@ -1,4 +1,4 @@
-# motto reference
+# Motto reference
 
 [Back to the README](../README.md)
 

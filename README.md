@@ -180,7 +180,7 @@ Cocogitto also numbers releases and writes changelogs, which its count includes.
 [commitlint](https://commitlint.js.org/) and [cocogitto](https://docs.cocogitto.io/), whose program is `cog`, check the same kind of commit message.
 The table compares motto's defaults with `cog verify` and `@commitlint/config-conventional`, and `scripts/compared` tries its rows on all three tools:
 
-| | motto | cocogitto | commitlint |
+| | Motto | cocogitto | commitlint |
 |---|---|---|---|
 | Longest Conventional Commits line | 72 characters | no limit | 100 characters |
 | A body or footers under such a line | refused | accepted | accepted |
@@ -206,6 +206,7 @@ docs/
 SKILL.md                      rules for coding agents that write commits
 AGENTS.md, CLAUDE.md          links to this README, for coding agents
 .canon/                       motto's rules, checked by canon
+.canon-shared/                the canon rules shared word for word with the sibling projects
 .hooks/                       the maintainer's Git hooks
 .parity/                      which files motto keeps in step with its sibling projects
 countersign.toml              the checks and hooks only the maintainer may approve changes to
