@@ -6,6 +6,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
+**Every commit message in one form, checked before it lands.**
+
 Motto is a command-line tool that checks that a commit message is one [Conventional Commits](https://www.conventionalcommits.org/) line, `<type>[(<scope>)][!]: <description>`.
 Its parser is also a Go package, `github.com/whaaaley/motto/commit`.
 
