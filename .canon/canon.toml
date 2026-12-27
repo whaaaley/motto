@@ -65,14 +65,13 @@ motto keeps no such file: what tools write for it, such as go.sum and results-si
 A generator added later writes into a folder of its own, named in this rule, so a marked file never sits beside handwritten ones.
 """
 
-# The files that still mix edges with logic
+# The file that still mixes edges with logic
 
 [[skip]]
 rule = "Only an edge file reaches outside the program"
 paths = [
   "src/cli/cli.go",
-  "src/rules/rules.go",
 ]
 why = """
-Each still reaches outside next to the logic that decides, until it is split.
+It still reaches outside next to the logic that decides, until it is split.
 """

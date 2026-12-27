@@ -2,6 +2,7 @@ package rules
 
 import (
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -59,6 +60,24 @@ func TestCreditIsRefusedOnAnyLine(t *testing.T) {
 		if got := Credit(message) != nil; got != want {
 			t.Errorf("%q: refused %v, want %v", message, got, want)
 		}
+	}
+}
+
+func TestSettingsOf(t *testing.T) {
+	r, err := settingsOf([]byte("version = 1\ntypes = [\"wip\"]\nscopes = [\"cli\"]"), nil)
+	if err != nil || r.Check("wip(cli): x") != nil || r.Check("feat: x") == nil || r.Check("wip(api): x") == nil {
+		t.Errorf("a file of its own: %+v, %v", r, err)
+	}
+	r, err = settingsOf([]byte("version = 1"), nil)
+	if err != nil || r.Check("feat: x") != nil {
+		t.Errorf("a file without types: %+v, %v", r, err)
+	}
+	r, err = settingsOf(nil, &fs.PathError{Op: "open", Path: Path, Err: fs.ErrNotExist})
+	if err != nil || r.Check("feat: x") != nil {
+		t.Errorf("no file: %+v, %v", r, err)
+	}
+	if _, err := settingsOf(nil, fs.ErrPermission); !errors.Is(err, fs.ErrPermission) {
+		t.Errorf("a file it may not read: got %v", err)
 	}
 }
 

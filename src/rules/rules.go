@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"io/fs"
 	"maps"
-	"os"
 	"regexp"
 	"slices"
 	"strings"
@@ -33,11 +32,13 @@ func (f *Failure) Error() string { return f.Reason }
 var word = regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
 
 // Load reads motto.toml from the current folder, or gives the defaults when there is none.
-func Load() (Rules, error) {
+func Load() (Rules, error) { return settingsOf(readSettings(Path)) }
+
+// settingsOf gives the rules the text of motto.toml holds, or the defaults when reading it found no file.
+func settingsOf(data []byte, err error) (Rules, error) {
 	r := Rules{
 		Types: []string{"build", "chore", "ci", "docs", "feat", "fix", "perf", "refactor", "revert", "style", "test"},
 	}
-	data, err := os.ReadFile(Path)
 	if errors.Is(err, fs.ErrNotExist) {
 		return r, nil
 	}
