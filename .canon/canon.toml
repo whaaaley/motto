@@ -64,14 +64,3 @@ Go's tools and reviewers treat a file whose header says Code generated ... DO NO
 motto keeps no such file: what tools write for it, such as go.sum and results-size.svg, carries no marker and is checked by its own scripts, and every other file is edited by hand.
 A generator added later writes into a folder of its own, named in this rule, so a marked file never sits beside handwritten ones.
 """
-
-# The file that still mixes edges with logic
-
-[[skip]]
-rule = "Only an edge file reaches outside the program"
-paths = [
-  "src/cli/cli.go",
-]
-why = """
-It still reaches outside next to the logic that decides, until it is split.
-"""

@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
 	"strings"
 
 	"github.com/whaaaley/motto/src/rules"
@@ -62,7 +61,7 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stdout, "motto", version())
 		return 0
 	case len(args) == 2 && args[0] == "--file":
-		data, err := os.ReadFile(args[1])
+		data, err := readMessage(args[1])
 		if err != nil {
 			return stop(2, err.Error(), "give --file the path of a commit message")
 		}
