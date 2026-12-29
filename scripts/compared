@@ -4,7 +4,7 @@ set -euo pipefail
 cog=$(realpath "$1")
 cd "$(dirname "$0")/.."
 
-# Tries each row of the README's Compared with other tools table on this checkout's motto, the cog program given and the commitlint scripts/bench times.
+# Tries each row of the README's Compared with others table on this checkout's motto, the cog program given and the commitlint scripts/bench times.
 # It prints each message a tool judges another way than the table says, and exits 1 when there is one. It needs Node and npm.
 commitlint=$(sed -n 's/^commitlint=\([0-9.]*\).*/\1/p' scripts/bench)
 work=$(mktemp -d)

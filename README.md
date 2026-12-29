@@ -175,7 +175,7 @@ The chart counts motto's Go code, cocogitto's Rust and commitlint's TypeScript, 
 Cocogitto also numbers releases and writes changelogs, which its count includes.
 `scripts/loc.sh` draws it again from the tracked files.
 
-## Compared with other tools
+## Compared with others
 
 [Commitlint](https://commitlint.js.org/) and [cocogitto](https://docs.cocogitto.io/), whose program is `cog`, check the same kind of commit message.
 The table compares motto's defaults with `cog verify` and `@commitlint/config-conventional`, and `scripts/compared` tries each row on the three programs themselves:
