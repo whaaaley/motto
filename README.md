@@ -43,11 +43,13 @@ To check every commit in a repository, write this as `.hooks/commit-msg`, and ma
 
 ```sh
 #!/bin/sh
-exec go run github.com/whaaaley/motto@v0.2.26 --file "$1"
+exec go run github.com/whaaaley/motto@v0.2.36 --file "$1"
 ```
 
 Then run `git config core.hooksPath .hooks` in each clone.
 From then on, git refuses each commit whose message motto refuses, and shows how to fix it.
+
+[Start here](docs/start.md) goes on from there, and leads to everything else motto can do.
 
 ## Background
 
@@ -138,7 +140,7 @@ c, err := commit.Parse("fix(cli)!: drop a flag")
 ```
 
 `Parse` takes a whole message, body and footers included, and returns an error when its first line is not a Conventional Commits subject.
-`Breaking` is true for a `!` before the colon, or for a `BREAKING CHANGE: ` footer; [docs/reference.md](docs/reference.md#the-parser) sets out when a footer counts.
+`Breaking` is true for a `!` before the colon, or for a `BREAKING CHANGE: ` footer; [docs/reference.md](docs/reference.md#breaking-changes) sets out when a footer counts.
 `c.Is("feat")` compares the type in either case.
 
 ## Performance
@@ -196,33 +198,36 @@ Choose commitlint when a team wants rules of its own for each part of the messag
 ## Project structure
 
 ```
-main.go             entry point
-commit/             the Conventional Commits parser, which other programs can import
-bench/              the program scripts/bench times the three tools with
+main.go                  entry point
+commit/                  the Conventional Commits parser, which other programs can import
+bench/                   the program scripts/bench times the three tools with
 src/
-  cli/              the command, its usage page and its exit codes
-  rules/            motto.toml, what git adds to a message, and the rules a subject keeps
+  cli/                   the command, its usage page and its exit codes
+  rules/                 motto.toml, what git adds to a message, and the rules a subject keeps
 docs/
-  reference.md      the parser's full footer rules
-SKILL.md            rules for coding agents that write commits
-AGENTS.md           links to this README, for coding agents
-CLAUDE.md           links to this README, for Claude Code
-.canon/             motto's rules, checked by canon
-.canon-shared/      the canon rules shared word for word with the sibling projects
-.hooks/             the maintainer's Git hooks
-.parity/            which files motto keeps in step with its sibling projects
-countersign.toml    the checks and hooks only the maintainer may approve changes to
-.gitattributes      checks every text file out with LF line endings, on every platform
-results.json        benchmark measurements
-results-time.svg    the time chart above, drawn from results.json
-results-memory.svg  the memory chart above, drawn from results.json
-results-size.svg    the lines-of-code chart above
+  start.md               a first message, and the hook
+  choose-types.md        motto.toml
+  read-commits-in-go.md  the parser, for Go programs
+  reference.md           commands, what a message must be, and common problems
+SKILL.md                 rules for coding agents that write commits
+AGENTS.md                links to this README, for coding agents
+CLAUDE.md                links to this README, for Claude Code
+.canon/                  motto's rules, checked by canon
+.canon-shared/           the canon rules shared word for word with the sibling projects
+.hooks/                  the maintainer's Git hooks
+.parity/                 which files motto keeps in step with its sibling projects
+countersign.toml         the checks and hooks only the maintainer may approve changes to
+.gitattributes           checks every text file out with LF line endings, on every platform
+results.json             benchmark measurements
+results-time.svg         the time chart above, drawn from results.json
+results-memory.svg       the memory chart above, drawn from results.json
+results-size.svg         the lines-of-code chart above
 scripts/
-  check             runs the lint, test and rule checks
-  bench             times motto against cocogitto and commitlint
-  compared          tries each row of the comparison table
-  loc.sh            draws results-size.svg
-.github/workflows/  check.yaml runs the checks, and release.yaml releases main once they pass
+  check                  runs the lint, test and rule checks
+  bench                  times motto against cocogitto and commitlint
+  compared               tries each row of the comparison table
+  loc.sh                 draws results-size.svg
+.github/workflows/       check.yaml runs the checks, and release.yaml releases main after
 ```
 
 ## Testing instructions
