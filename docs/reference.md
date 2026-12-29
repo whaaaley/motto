@@ -100,7 +100,8 @@ BREAKING CHANGE: the old format is gone
 | Motto says | Do |
 | --- | --- |
 | `is not <type>[(<scope>)][!]: <description>` | write it like `feat: add a check` |
-| `the type "Feat" is not listed` | write it in lowercase, or add it to [`types`](#mottotoml) |
+| `the type "Feat" is not listed` | write it in lowercase |
+| `the type "wip" is not listed` | use a listed one, or add it to [`types`](#mottotoml) in lowercase |
 | `the scope "web" is not listed` | use a listed one or none, or add it to [`scopes`](#mottotoml) |
 | `the message has more than a subject line` | keep the first line; mark a breaking change with `!` |
 | `the subject is 80 characters, and at most 72 fit` | shorten it |
