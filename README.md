@@ -11,7 +11,7 @@
 Motto is a command-line tool that checks that a commit message is one [Conventional Commits](https://www.conventionalcommits.org/) line, `<type>[(<scope>)][!]: <description>`.
 Its parser is also a Go package, `github.com/whaaaley/motto/commit`.
 
-Give it a message, or let a git hook give it every commit, and it refuses one that breaks the form and says how to fix it.
+Give it a message, or let a git hook give it every commit, and it refuses a wrong one and says how to fix it.
 
 ## Quick start
 
@@ -39,7 +39,7 @@ motto "feat(cli): add a flag"
 
 ### Check every commit
 
-To check every commit in a repository, write this as `.hooks/commit-msg`, with the version you want, and make it executable:
+To check every commit in a repository, write this as `.hooks/commit-msg`, and make it executable:
 
 ```sh
 #!/bin/sh
@@ -47,14 +47,14 @@ exec go run github.com/whaaaley/motto@v0.2.26 --file "$1"
 ```
 
 Then run `git config core.hooksPath .hooks` in each clone.
-From then on, git refuses a commit whose message motto refuses.
+From then on, git refuses each commit whose message motto refuses, and shows how to fix it.
 
 ## Background
 
 A history where every commit is one typed line can be read at a glance, and a program can number releases from it.
 That holds only while every commit keeps to it, so motto refuses the ones that do not at the moment they are written, and says what to write instead.
 
-Motto and [cadence](https://github.com/whaaaley/cadence), which numbers releases, read commits with the same parser, so the two never disagree on what a commit says.
+Motto and [cadence](https://github.com/whaaaley/cadence), which numbers releases, read commits with the same parser, so the two never disagree on what a commit says or whether it breaks something.
 
 ## Usage
 
@@ -139,18 +139,18 @@ c, err := commit.Parse("fix(cli)!: drop a flag")
 
 `Parse` takes a whole message, body and footers included, and returns an error when its first line is not a Conventional Commits subject.
 `Breaking` is true for a `!` before the colon, or for a `BREAKING CHANGE: ` footer; [docs/reference.md](docs/reference.md#the-parser) sets out when a footer counts.
-`c.Is("feat")` compares the type in either case, as the specification asks.
+`c.Is("feat")` compares the type in either case.
 
 ## Performance
 
-`scripts/bench` times motto's newest tag against [cocogitto](https://docs.cocogitto.io/) and [commitlint](https://commitlint.js.org/), and takes the `cog` program as a path:
+`scripts/bench` times motto's newest tag against [cocogitto](https://docs.cocogitto.io/) and [commitlint](https://commitlint.js.org/), and takes the path of `cog`:
 
 ```sh
 BENCH_RUNS=100 scripts/bench "$(command -v cog)"
 ```
 
 It installs commitlint with npm, and needs Node, [hyperfine](https://github.com/sharkdp/hyperfine) and GNU time, which macOS names `gtime`.
-It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LOAD=1` is set, and `results.json` records the load.
+It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LOAD=1` is set, and `results.json` says how high the load was on the computer at that time.
 
 ### Time
 
@@ -165,7 +165,7 @@ The median is 1.6 ms for motto, 2.2 ms for cocogitto and 364 ms for commitlint, 
 <img src="results-memory.svg" width="100%" alt="Peak memory of motto, cocogitto and commitlint checking one commit message">
 
 Memory is the peak of the largest process in one run.
-The median is 3.1 MiB for motto, 6.3 MiB for cocogitto and 86.5 MiB for commitlint.
+The median is 3.1 MiB for motto, 6.3 for cocogitto and, for commitlint with its Node, 86.5.
 
 ### Size
 
@@ -178,59 +178,67 @@ Cocogitto also numbers releases and writes changelogs, which its count includes.
 ## Compared with other tools
 
 [Commitlint](https://commitlint.js.org/) and [cocogitto](https://docs.cocogitto.io/), whose program is `cog`, check the same kind of commit message.
-The table compares motto's defaults with `cog verify` and `@commitlint/config-conventional`, and `scripts/compared` tries its rows on all three tools:
+The table compares motto's defaults with `cog verify` and `@commitlint/config-conventional`, and `scripts/compared` tries each row on the three programs themselves:
 
-| | Motto | cocogitto | commitlint |
-|---|---|---|---|
-| Longest Conventional Commits line | 72 characters | no limit | 100 characters |
-| A body or footers under such a line | refused | accepted | accepted |
-| `Co-Authored-By:` and `Generated with` | refused | accepted | accepted |
-| A capital or a full stop in `feat: Add a flag.` | accepted | accepted | refused |
-| A capital in the type, as in `Feat:` | refused | accepted | refused |
-| A message git writes, such as a merge, a revert with its body or a `fixup!`, at any length | accepted | refused | accepted |
-| A type of the project's own | listed in `motto.toml` | listed in `cog.toml` | listed in its config's `type-enum` rule |
+```
+                                               Motto          cocogitto  commitlint
+Longest Conventional Commits line              72 characters  no limit   100 characters
+A body or footers under such a line            refused        accepted   accepted
+Co-Authored-By: and Generated with             refused        accepted   accepted
+A capital or a full stop in feat: Add a flag.  accepted       accepted   refused
+A capital in the type, as in Feat:             refused        accepted   refused
+A merge, a revert or a fixup!, at any length   accepted       refused    accepted
+A type of the project's own                    motto.toml     cog.toml   its type-enum rule
+```
 
 Choose commitlint when a team wants rules of its own for each part of the message, and cocogitto when one tool should also number releases and write the changelog.
 
 ## Project structure
 
 ```
-main.go                       entry point
-commit/                       the Conventional Commits parser, which other programs can import
-bench/                        the program scripts/bench times the three tools with
+main.go             entry point
+commit/             the Conventional Commits parser, which other programs can import
+bench/              the program scripts/bench times the three tools with
 src/
-  cli/                        the command, its usage page and its exit codes
-  rules/                      motto.toml, what git adds to a message, and the rules a subject keeps
+  cli/              the command, its usage page and its exit codes
+  rules/            motto.toml, what git adds to a message, and the rules a subject keeps
 docs/
-  reference.md                the parser's full footer rules
-SKILL.md                      rules for coding agents that write commits
-AGENTS.md, CLAUDE.md          links to this README, for coding agents
-.canon/                       motto's rules, checked by canon
-.canon-shared/                the canon rules shared word for word with the sibling projects
-.hooks/                       the maintainer's Git hooks
-.parity/                      which files motto keeps in step with its sibling projects
-countersign.toml              the checks and hooks only the maintainer may approve changes to
-.gitattributes                checks every text file out with LF line endings, on every platform
-results.json                  benchmark measurements
-results-time.svg              the time chart above, drawn from results.json
-results-memory.svg            the memory chart above, drawn from results.json
-results-size.svg              the lines-of-code chart above
+  reference.md      the parser's full footer rules
+SKILL.md            rules for coding agents that write commits
+AGENTS.md           links to this README, for coding agents
+CLAUDE.md           links to this README, for Claude Code
+.canon/             motto's rules, checked by canon
+.canon-shared/      the canon rules shared word for word with the sibling projects
+.hooks/             the maintainer's Git hooks
+.parity/            which files motto keeps in step with its sibling projects
+countersign.toml    the checks and hooks only the maintainer may approve changes to
+.gitattributes      checks every text file out with LF line endings, on every platform
+results.json        benchmark measurements
+results-time.svg    the time chart above, drawn from results.json
+results-memory.svg  the memory chart above, drawn from results.json
+results-size.svg    the lines-of-code chart above
 scripts/
-  check                       runs the lint, test and rule checks
-  bench                       times motto against cocogitto and commitlint
-  compared                    tries each row of the comparison table
-  loc.sh                      draws results-size.svg
-.github/workflows/            check.yaml runs the checks, and release.yaml releases main once they pass
+  check             runs the lint, test and rule checks
+  bench             times motto against cocogitto and commitlint
+  compared          tries each row of the comparison table
+  loc.sh            draws results-size.svg
+.github/workflows/  check.yaml runs the checks, and release.yaml releases main once they pass
 ```
 
 ## Testing instructions
 
 Run each check from the repository's root:
 
-- `scripts/check lint` checks formatting with `gofmt`, runs `go vet ./...` for Linux, macOS and Windows, and fails when `results-size.svg` shows a different line count from the tracked files.
-- `scripts/check test` runs `go test ./...`.
-- `scripts/check decisions` runs [canon](https://github.com/whaaaley/canon) on the rules in `.canon/`.
-- `scripts/check github` checks the GitHub page with `gh`: a description of 115 to 140 characters, a website, at least five topics including `go`, and the README's badge block.
+```sh
+scripts/check lint       # gofmt, go vet for Linux, macOS and Windows, and the size chart
+scripts/check test       # go test ./...
+scripts/check decisions  # canon's rules in .canon/
+scripts/check github     # the page on GitHub, with gh
+```
+
+When `lint` names `results-size.svg`, the chart shows another line count than the files have: `scripts/loc.sh` draws it again.
+[Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
+A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics including `go`, and the block of badges at the top of the README.
 
 ## Releases
 
