@@ -174,7 +174,7 @@ The median is 3.1 MiB for motto, 6.3 for cocogitto and, for commitlint with its 
 
 <img src="assets/results-size.svg" width="100%" alt="Lines of code of motto, cocogitto and commitlint">
 
-The chart counts motto's Go code, cocogitto's Rust and commitlint's TypeScript, all its packages together, program and tests apart, without blanks, comments or generated code.
+The chart counts motto's Go code, cocogitto's Rust and commitlint's TypeScript, all its packages together, without tests, blanks, comments or generated code.
 Cocogitto also numbers releases and writes changelogs, which its count includes.
 `scripts/loc.sh` draws it again from the tracked files.
 
