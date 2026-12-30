@@ -266,11 +266,16 @@ These were left out on purpose:
 
 ## Common issues
 
-**`the type "Feat" is not listed`.** Types are written in lowercase, so one type never has two spellings.
+### The hook doesn't run
 
-**`motto: the message has more than a subject line`.** Keep the first line, and mark a breaking change with `!`, such as `feat!: drop the old flag`.
+**Why:** Git reads which folder holds the hooks from each clone's own settings.
 
-**The hook does not run.** Git reads `core.hooksPath` from each clone's own config, so run `git config core.hooksPath .hooks` there, and check that the hook is executable.
+**Fix:** Run this once in the clone:
+
+```sh
+chmod +x .hooks/commit-msg
+git config core.hooksPath .hooks
+```
 
 ## License
 
