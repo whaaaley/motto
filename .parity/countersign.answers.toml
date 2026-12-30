@@ -154,7 +154,7 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
-[[files."scripts/bench".5a00d9aabae0]]
+[[files."scripts/bench".2c6139d97966]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"

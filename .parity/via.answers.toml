@@ -240,6 +240,11 @@ why = "Each project's benchmark times its own command, against the tools closest
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"
 
+[[files."scripts/bench".6f46daf8b726]]
+why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
+verdict = "project"
+behavior = "which programs scripts/bench builds and times"
+
 [[files."scripts/bench".8fbb0a55a2cb]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
@@ -251,11 +256,6 @@ verdict = "project"
 behavior = "which programs scripts/bench builds and times"
 
 [[files."scripts/bench".9fb924ba0d1a]]
-why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
-verdict = "project"
-behavior = "which programs scripts/bench builds and times"
-
-[[files."scripts/bench".bd8c8e083ecd]]
 why = "Each project's benchmark times its own command, against the tools closest to it, so the programs, versions and workload differ."
 verdict = "project"
 behavior = "which programs scripts/bench builds and times"

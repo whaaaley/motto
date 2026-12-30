@@ -6,7 +6,7 @@ cog=$(realpath "$1")
 cd "$(dirname "$0")/.."
 
 # Times motto at its newest tag against the cog program given and commitlint, on one message all three accept, BENCH_RUNS times each (40 by default).
-# It writes results.json, results-time.svg and results-memory.svg, and needs Node, npm, hyperfine and GNU time, which macOS names gtime.
+# It writes results.json, assets/results-time.svg and assets/results-memory.svg, and needs Node, npm, hyperfine and GNU time, which macOS names gtime.
 # It refuses to start while the one-minute load is above 1.5, unless BENCH_ANY_LOAD=1 is set.
 # uptime and the tools translate what they print, and it is read in English.
 export LC_ALL=C

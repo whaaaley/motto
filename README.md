@@ -156,7 +156,7 @@ It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LO
 
 ### Time
 
-<img src="results-time.svg" width="100%" alt="Time of motto, cocogitto and commitlint to check one commit message">
+<img src="assets/results-time.svg" width="100%" alt="Time of motto, cocogitto and commitlint to check one commit message">
 
 Each tool checks `feat: add a flag` from a file, as a commit-msg hook does, 100 times in turn, after three rounds that are not counted.
 Each must also refuse `add a flag` before the timing starts.
@@ -165,14 +165,14 @@ Time and memory were measured on December 22, 2026, with motto v0.2.11.
 
 ### Memory
 
-<img src="results-memory.svg" width="100%" alt="Peak memory of motto, cocogitto and commitlint checking one commit message">
+<img src="assets/results-memory.svg" width="100%" alt="Peak memory of motto, cocogitto and commitlint checking one commit message">
 
 Memory is the peak of the largest process in one run.
 The median is 3.1 MiB for motto, 6.3 for cocogitto and, for commitlint with its Node, 86.5.
 
 ### Size
 
-<img src="results-size.svg" width="100%" alt="Lines of code of motto, cocogitto and commitlint">
+<img src="assets/results-size.svg" width="100%" alt="Lines of code of motto, cocogitto and commitlint">
 
 The chart counts motto's Go code, cocogitto's Rust and commitlint's TypeScript, all its packages together, program and tests apart, without blanks, comments or generated code.
 Cocogitto also numbers releases and writes changelogs, which its count includes.
@@ -220,9 +220,10 @@ CLAUDE.md                links to this README, for Claude Code
 countersign.toml         the checks and hooks only the maintainer may approve changes to
 .gitattributes           checks every text file out with LF line endings, on every platform
 results.json             benchmark measurements
-results-time.svg         the time chart above, drawn from results.json
-results-memory.svg       the memory chart above, drawn from results.json
-results-size.svg         the lines-of-code chart above
+assets/
+  results-time.svg       the time chart above, drawn from results.json
+  results-memory.svg     the memory chart above, drawn from results.json
+  results-size.svg       the lines-of-code chart above
 scripts/
   check                  runs the lint, test and rule checks
   bench                  times motto against cocogitto and commitlint
@@ -242,7 +243,7 @@ scripts/check decisions  # canon's rules in .canon/
 scripts/check github     # the page on GitHub, with gh
 ```
 
-When `lint` names `results-size.svg`, the chart shows another line count than the files have: `scripts/loc.sh` draws it again.
+When `lint` names `assets/results-size.svg`, the chart shows another line count than the files have: `scripts/loc.sh` draws it again.
 [Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics including `go`, and the block of badges at the top of the README.
 
