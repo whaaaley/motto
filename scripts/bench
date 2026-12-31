@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-commitlint=21.3.0 # the version timed, which scripts/loc.sh counts as well
+commitlint=21.3.0 # the version timed, which charts.json counts as well
 [ "$#" = 1 ] || { echo "usage: scripts/bench <cog>" >&2; exit 2; }
 cog=$(realpath "$1")
 cd "$(dirname "$0")/.."
 
 # Times motto at its newest tag against the cog program given and commitlint, on one message all three accept, BENCH_RUNS times each (40 by default).
-# It writes results.json, assets/results-time.svg and assets/results-memory.svg, and needs Node, npm, hyperfine and GNU time, which macOS names gtime.
+# It writes the numbers into charts.json, draws both charts from it, and needs Node, npm, hyperfine and GNU time, which macOS names gtime.
 # It refuses to start while the one-minute load is above 1.5, unless BENCH_ANY_LOAD=1 is set.
 # uptime and the tools translate what they print, and it is read in English.
 export LC_ALL=C
@@ -40,6 +40,5 @@ for command in "${commands[@]}"; do
     [ "$code" = "${try#* }" ] || { echo "$command ${try% *} exited $code, not ${try#* }: $(cat "$work/said")" >&2; exit 1; }
   done
 done
-"$work/bench" "${BENCH_RUNS:-40}" "$load" "$gnutime" "$work" "$work" \
-  "Time to check one commit message, median" "Peak memory of the largest process, median" \
+"$work/bench" "${BENCH_RUNS:-40}" "$gnutime" "$work" "$work" assets/results-time.svg assets/results-memory.svg \
   motto "$tag" "${commands[0]} message" cocogitto "$("$cog" --version | sed 's/^cog /v/')" "${commands[1]} message" commitlint "v$commitlint" "${commands[2]} message"

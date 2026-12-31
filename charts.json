@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "charts": [
+    {
+      "file": "assets/results-time.svg",
+      "title": "Time to check one commit message, median",
+      "unit": "ms",
+      "date": "2026-12-30",
+      "computer": "Core i7-8700K, linux amd64",
+      "rows": [
+        {"name": "motto", "version": "v0.2.39", "value": 1.311, "low": 1.179, "high": 1.515, "ours": true},
+        {"name": "cocogitto", "version": "v7.0.0", "value": 1.842, "low": 1.699, "high": 2.111},
+        {"name": "commitlint", "version": "v21.3.0", "value": 314.432, "low": 298.978, "high": 381.649}
+      ]
+    },
+
+    {
+      "file": "assets/results-memory.svg",
+      "title": "Peak memory of the largest process, median",
+      "unit": "MiB",
+      "date": "2026-12-30",
+      "computer": "Core i7-8700K, linux amd64",
+      "rows": [
+        {"name": "motto", "version": "v0.2.39", "value": 2.977, "low": 2.852, "high": 3.102, "ours": true},
+        {"name": "cocogitto", "version": "v7.0.0", "value": 6.188, "low": 6.188, "high": 6.188},
+        {"name": "commitlint", "version": "v21.3.0", "value": 84.611, "low": 83.113, "high": 86.027}
+      ]
+    },
+
+    {
+      "file": "assets/results-size.svg",
+      "title": "Lines of code",
+      "unit": "lines",
+      "date": "2026-12-31",
+      "rows": [
+        {"name": "motto", "value": 542, "ours": true, "count": {"files": ["*.go"]}},
+        {"name": "commitlint", "version": "v21.3.0", "value": 4907, "count": {"files": ["*.ts"], "repository": "https://github.com/conventional-changelog/commitlint"}},
+        {"name": "cocogitto", "version": "7.0.0", "value": 7035, "count": {"files": ["*.rs"], "repository": "https://github.com/cocogitto/cocogitto"}}
+      ]
+    }
+  ]
+}

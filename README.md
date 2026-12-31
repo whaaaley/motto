@@ -152,7 +152,7 @@ BENCH_RUNS=100 scripts/bench "$(command -v cog)"
 ```
 
 It installs commitlint with npm, and needs Node, [hyperfine](https://github.com/sharkdp/hyperfine) and GNU time, which macOS names `gtime`.
-It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LOAD=1` is set, and `results.json` says how high the load was on the computer at that time.
+It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LOAD=1` is set.
 
 ### Time
 
@@ -177,7 +177,7 @@ On Linux, it is read with 2 MiB huge pages turned off, since one more or less wo
 
 The chart counts motto's Go code, cocogitto's Rust and commitlint's TypeScript, all its packages together, without tests, blanks, comments or generated code.
 Cocogitto also numbers releases and writes changelogs, which its count includes.
-`scripts/loc.sh` draws it again from the tracked files.
+[Stave](https://github.com/whaaaley/stave) draws the charts from `charts.json`, and `stave count` counts the lines again.
 
 ## Compared with others
 
@@ -220,16 +220,15 @@ CLAUDE.md                links to this README, for Claude Code
 .parity/                 which files motto keeps in step with its sibling projects
 countersign.toml         the checks and hooks only the maintainer may approve changes to
 .gitattributes           checks every text file out with LF line endings, on every platform
-results.json             benchmark measurements
+charts.json              the numbers behind each chart, from which stave draws it
 assets/
-  results-time.svg       the time chart above, drawn from results.json
-  results-memory.svg     the memory chart above, drawn from results.json
+  results-time.svg       the time chart above
+  results-memory.svg     the memory chart above
   results-size.svg       the lines-of-code chart above
 scripts/
   check                  runs the lint, test and rule checks
   bench                  times motto against cocogitto and commitlint
   compared               tries each row of the comparison table
-  loc.sh                 draws results-size.svg
 .github/workflows/       the checks, and the release of main after them
 ```
 
@@ -238,14 +237,14 @@ scripts/
 Run each check from the repository's root:
 
 ```sh
-scripts/check lint       # gofmt, go vet on each system, exhaustive, dogtag, and the size chart
+scripts/check lint       # gofmt, go vet on each system, exhaustive, dogtag, and the charts
 scripts/check test       # go test ./...
 scripts/check cov        # go test -cover ./..., each package's share
 scripts/check decisions  # canon's rules in .canon/
 scripts/check github     # the page on GitHub, with gh
 ```
 
-When `lint` names `assets/results-size.svg`, the chart shows another line count than the files have: `scripts/loc.sh` draws it again.
+When `lint` names a chart, it no longer shows what `charts.json` says or how many lines the files have: `go run github.com/whaaaley/stave@v0.1.2 count` draws it again.
 [Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and `scripts/check lint` runs it: `go run github.com/whaaaley/dogtag@v0.5.0`.
 [Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics including `go`, and the block of badges at the top of the README.

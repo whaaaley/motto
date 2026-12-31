@@ -157,27 +157,27 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 [files."scripts/bench"]
 
-[[files."scripts/bench".422d3cb4b473]]
-why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
-verdict = "project"
-behavior = "what the benchmark measures"
-
-[[files."scripts/bench".47901feaefc8]]
-why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
-verdict = "project"
-behavior = "what the benchmark measures"
-
-[[files."scripts/bench".56bccb2c882d]]
-why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
-verdict = "project"
-behavior = "what the benchmark measures"
-
-[[files."scripts/bench".786f32423aca]]
+[[files."scripts/bench".2c088311ad8c]]
 why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
 verdict = "project"
 behavior = "what the benchmark measures"
 
 [[files."scripts/bench".7c38a9f64a28]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
+[[files."scripts/bench".984e3f763828]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
+[[files."scripts/bench".d69f12207a17]]
+why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
+verdict = "project"
+behavior = "what the benchmark measures"
+
+[[files."scripts/bench".db69a123fd9c]]
 why = "Each bench times its own tool: motto against commitlint, and parity check on real projects."
 verdict = "project"
 behavior = "what the benchmark measures"
@@ -261,9 +261,3 @@ behavior = "which local files git leaves out, and which scripts the project runs
 why = "Each project keeps scripts only its own benchmarks, sources, hooks or issues need."
 verdict = "project"
 behavior = "which local files git leaves out, and which scripts the project runs"
-[files."scripts/loc.sh"]
-
-[[files."scripts/loc.sh".665fcdc74b40]]
-why = "Line 3 names each repo's own code and the tools it is compared with."
-verdict = "project"
-behavior = "motto's chart compares motto with commitlint"
