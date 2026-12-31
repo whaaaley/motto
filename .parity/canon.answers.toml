@@ -1,4 +1,10 @@
 [files]
+[files.".canon-shared/assets.toml"]
+
+[[files.".canon-shared/assets.toml".file]]
+why = "The locked scripts/check of canon still draws its three charts into the root; they move to assets/ on the day the user approves its change."
+verdict = "project"
+behavior = "where canon keeps its charts"
 [files.".github/workflows/check.yaml"]
 
 [[files.".github/workflows/check.yaml".0729695b5ce0]]
@@ -21,12 +27,12 @@ why = "canon and parity run checks of their own, on more platforms or with Node.
 verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
 
-[[files.".github/workflows/check.yaml".ceef80cb3cca]]
+[[files.".github/workflows/check.yaml".5188b6b1df0b]]
 why = "canon and parity run checks of their own, on more platforms or with Node."
 verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
 
-[[files.".github/workflows/check.yaml".d7469cfcde2b]]
+[[files.".github/workflows/check.yaml".ceef80cb3cca]]
 why = "canon and parity run checks of their own, on more platforms or with Node."
 verdict = "project"
 behavior = "motto's CI runs motto's own checks, on one platform"
@@ -97,11 +103,6 @@ why = "Each project's docs describe its own commands, formats and benchmarks und
 verdict = "project"
 behavior = "what each project's long-form docs say"
 
-[[files."docs/reference.md".12116a130dcb]]
-why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
-verdict = "project"
-behavior = "what each project's long-form docs say"
-
 [[files."docs/reference.md".13522de6d8a7]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
@@ -138,6 +139,11 @@ verdict = "project"
 behavior = "what each project's long-form docs say"
 
 [[files."docs/reference.md".7e3c44b33c14]]
+why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
+verdict = "project"
+behavior = "what each project's long-form docs say"
+
+[[files."docs/reference.md".7feafff7e385]]
 why = "Each project's docs describe its own commands, formats and benchmarks under the shared file names and sections."
 verdict = "project"
 behavior = "what each project's long-form docs say"
