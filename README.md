@@ -160,15 +160,16 @@ It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LO
 
 Each tool checks `feat: add a flag` from a file, as a commit-msg hook does, 100 times in turn, after three rounds that are not counted.
 Each must also refuse `add a flag` before the timing starts.
-The median is 1.6 ms for motto, 2.2 ms for cocogitto and 364 ms for commitlint, which starts Node for each message.
-Time and memory were measured on December 22, 2026, with motto v0.2.11.
+The median is 1.3 ms for motto, 1.8 ms for cocogitto and 314 ms for commitlint, which starts Node for each message.
+Time and memory were measured on December 30, 2026, with motto v0.2.39.
 
 ### Memory
 
 <img src="assets/results-memory.svg" width="100%" alt="Peak memory of motto, cocogitto and commitlint checking one commit message">
 
 Memory is the peak of the largest process in one run.
-The median is 3.1 MiB for motto, 6.3 for cocogitto and, for commitlint with its Node, 86.5.
+The median is 3.0 MiB for motto, 6.2 for cocogitto and, for commitlint with its Node, 84.6.
+On Linux, it is read with 2 MiB huge pages turned off, since one more or less would move a peak by 2 MiB.
 
 ### Size
 
