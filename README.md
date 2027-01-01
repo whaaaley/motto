@@ -160,6 +160,7 @@ It refuses to start while the one-minute load is above 1.5, unless `BENCH_ANY_LO
 
 Each tool checks `feat: add a flag` from a file, as a commit-msg hook does, 100 times in turn, after three rounds that are not counted.
 Each must also refuse `add a flag` before the timing starts.
+
 The median is 1.3 ms for motto, 1.8 ms for cocogitto and 314 ms for commitlint, which starts Node for each message.
 Time and memory were measured on December 30, 2026, with motto v0.2.39.
 
@@ -246,6 +247,7 @@ scripts/check github     # the page on GitHub, with gh
 
 When `lint` names a chart, it no longer shows what `charts.json` says or how many lines the files have: `go run github.com/whaaaley/stave@v0.1.2 count` draws it again.
 [Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and `scripts/check lint` runs it: `go run github.com/whaaaley/dogtag@v0.5.0`.
+
 [Canon](https://github.com/whaaaley/canon) is a separate tool, and has to be installed.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics including `go`, and the block of badges at the top of the README.
 
